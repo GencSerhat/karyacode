@@ -1,15 +1,16 @@
 import Button from '../../components/Button/Button.jsx';
-import { brand } from '../../config/brand.js';
+import { useTranslation } from 'react-i18next';
 import styles from './About.module.css';
 
 export default function About() {
+  const { t } = useTranslation();
   return (
     <section className={styles.about}>
-      <span className={styles.eyebrow}>{brand.name} hakkında</span>
-      <h1>Merakla başlayan<br /><span>bir keşif yolculuğu.</span></h1>
-      <p>{brand.name}, çocukların dijital becerilerini eğlenerek geliştirmesi için tasarlanmış ücretsiz bir eğitici oyun platformudur.</p>
-      <p>Amacımız; oyun, keşif ve öğrenmeyi bir araya getirerek herkes için ulaşılabilir kılmak. Üyelik gerekmez, sadece merakını yanına alman yeterli.</p>
-      <Button href="#/">Kategorileri keşfet <span aria-hidden="true">↗</span></Button>
+      <span className={styles.eyebrow}>{t('about.eyebrow')}</span>
+      <h1>{t('about.heading')}<br /><span>{t('about.accent')}</span></h1>
+      <p>{t('about.intro')}</p>
+      <p>{t('about.mission')}</p>
+      <Button href="#/">{t('about.action')} <span aria-hidden="true">↗</span></Button>
     </section>
   );
 }

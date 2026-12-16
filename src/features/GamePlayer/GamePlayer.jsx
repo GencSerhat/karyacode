@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { categories } from '../../app/categories.js';
 import styles from './GamePlayer.module.css';
 
 export default function GamePlayer() {
+  const { t, i18n } = useTranslation();
   const layoutRef = useRef(null);
   const frameRef = useRef(null);
   const [fullscreenError, setFullscreenError] = useState('');
@@ -32,7 +34,7 @@ export default function GamePlayer() {
       else await layoutRef.current.requestFullscreen();
       if (categoryId === 'keyboard') focusGame();
     } catch {
-      setFullscreenError('Tam ekran açılamadı. Tarayıcı ayarlarını kontrol edip tekrar deneyin.');
+      setFullscreenError('player.fullscreenError');
     }
   }
 
@@ -41,21 +43,22 @@ export default function GamePlayer() {
   }
 
   if (!game) {
-    return <main className={styles.empty}><h1>Oyun seçilmedi</h1><a href="#/mouse">Oyunlara dön</a></main>;
+    return <main className={styles.empty}><h1>{t('player.empty')}</h1><a href="#/mouse">{t('player.back')}</a></main>;
   }
 
   return (
     <main className={styles.layout} ref={layoutRef}>
       <div className={styles.toolbar}>
-        <a className={styles.back} href={category.path} aria-label="Oyunlara dön">← <span>Oyunlara Dön</span></a>
-        <h1 title={game.title}>{game.title}</h1>
+        <a className={styles.back} href={category.path} aria-label={t('player.back')}>← <span>{t('player.back')}</span></a>
+        <h1 title={t(`games.${game.id}.title`)}>{t(`games.${game.id}.title`)}</h1>
         <div className={styles.actions}>
-          <button type="button" onClick={restart} aria-label="Oyunu yeniden başlat" title="Oyunu yeniden başlat">↻ <span>Yeniden başlat</span></button>
-          <button type="button" onClick={toggleFullscreen} aria-label="Tam ekran" title="Tam ekran">⛶ <span>Tam ekran</span></button>
+          <button type="button" onClick={restart} aria-label={t('player.restartLabel')} title={t('player.restartLabel')}>↻ <span>{t('player.restart')}</span></button>
+          <button type="button" onClick={toggleFullscreen} aria-label={t('player.fullscreen')} title={t('player.fullscreen')}>⛶ <span>{t('player.fullscreen')}</span></button>
         </div>
       </div>
-      {fullscreenError && <p className={styles.error} role="alert">{fullscreenError}</p>}
-      <iframe ref={frameRef} className={styles.frame} title={game.title} src={`${import.meta.env.BASE_URL}${game.file}`} allowFullScreen onLoad={categoryId === 'keyboard' ? focusGame : undefined} />
+      {fullscreenError && <p className={styles.error} role="alert">{t(fullscreenError)}</p>}
+      {i18n.resolvedLanguage === 'en' && !game.supportsEnglish && <p className={styles.error} role="status">{t('player.untranslated')}</p>}
+      <iframe ref={frameRef} className={styles.frame} title={t(`games.${game.id}.title`)} src={`${import.meta.env.BASE_URL}${game.file}?lang=${i18n.resolvedLanguage === 'tr' ? 'tr' : 'en'}`} allowFullScreen onLoad={categoryId === 'keyboard' ? focusGame : undefined} />
     </main>
   );
 }

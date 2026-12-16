@@ -31,8 +31,8 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 </head>
 <body>
 <div id="hud">
-  <div class="pill">Puan: <span id="score">0</span></div>
-  <div class="pill">Seviye <span id="level">1</span>: <span id="lname">Ana harfler</span></div>
+  <div class="pill"><span id="score-label">Puan</span>: <span id="score">0</span></div>
+  <div class="pill"><span id="level-label">Seviye</span> <span id="level">1</span>: <span id="lname">Ana harfler</span></div>
   <div class="pill" id="hearts" aria-label="Canlar"></div>
 </div>
 <div id="stage">
@@ -42,23 +42,37 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
       <h1 id="title">Balon Patlat!</h1>
       <p id="msg">Balonun üstündeki harfe, rakama ya da kelimeye klavyeden bas, balonu patlat. 12 seviye var: harflerden kelimelere kadar!</p>
       <button id="go">Başla</button>
-      <p style="font-size:16px;opacity:.8">Enter veya boşluk tuşuyla da başlayabilirsin.</p>
+      <p id="start-hint" style="font-size:16px;opacity:.8">Enter veya boşluk tuşuyla da başlayabilirsin.</p>
     </div>
   </div>
 </div>
+<script src="../../i18n.js"></script>
 <script>
 (function(){
+var lang=GameI18n.language;
+var text=GameI18n.create({
+ tr:{title:"Balon Patlat – Klavye Oyunu",score:"Puan",level:"Seviye",lives:"Canlar",startTitle:"Balon Patlat!",intro:"Balonun üstündeki harfe, rakama ya da kelimeye klavyeden bas, balonu patlat. 12 seviye var: harflerden kelimelere kadar!",start:"Başla",hint:"Enter veya boşluk tuşuyla da başlayabilirsin.",over:"Oyun bitti!",result:function(score,level){return "Harika oynadın! "+score+" puan topladın ve "+level+". seviyeye ulaştın."},again:"Tekrar oyna",levelUp:function(level){return "Seviye "+level+"! 🎉"},faster:"Daha hızlı! 🚀",levels:["Ana harfler","Yeni harfler","Daha çok harf","Harf ustası","Neredeyse hepsi","Tüm harfler","Rakamlar","Kısa kelimeler","Orta kelimeler","Uzun kelimeler","Çok uzun kelimeler","Klavye ustası"]},
+ en:{title:"Balloon Pop – Typing Game",score:"Score",level:"Level",lives:"Lives",startTitle:"Balloon Pop!",intro:"Type the letter, number or word on each balloon to pop it. There are 12 levels, from letters to words!",start:"Start",hint:"You can also start with Enter or the space bar.",over:"Game over!",result:function(score,level){return "Great job! You scored "+score+" points and reached level "+level+"."},again:"Play again",levelUp:function(level){return "Level "+level+"! 🎉"},faster:"Faster! 🚀",levels:["Home letters","New letters","More letters","Letter expert","Almost all","All letters","Numbers","Short words","Medium words","Long words","Extra-long words","Keyboard expert"]}
+});
+document.title=text.title;
+document.getElementById('score-label').textContent=text.score;
+document.getElementById('level-label').textContent=text.level;
+document.getElementById('hearts').setAttribute('aria-label',text.lives);
+document.getElementById('title').textContent=text.startTitle;
+document.getElementById('msg').textContent=text.intro;
+document.getElementById('go').textContent=text.start;
+document.getElementById('start-hint').textContent=text.hint;
 var cv=document.getElementById('c'),ctx=cv.getContext('2d');
 var W=0,H=0;
 function resize(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 window.addEventListener('resize',resize);resize();
 
-var groups=["AEKLN","MOTRS","UİBDY","ZCGHP","IVFJ","ÇŞÖÜĞ"];
-var w2=["AT","EV","EL","AY","SU","UN","İP","OK","ARI","KUŞ","BAL","GÜL","SÜT","DAĞ","YOL","KAR","TOP"];
-var w3=["KEDİ","ELMA","OKUL","KİTAP","BALIK","ÇİÇEK","MASA","KALEM","ARABA","ŞEKER","DENİZ","BULUT"];
-var w4=["DEFTER","KARPUZ","ARKADAŞ","KELEBEK","YAĞMUR","ÖĞRENCİ","SOKAK","KLAVYE"];
-var w5=["BİLGİSAYAR","ÖĞRETMEN","OKYANUS","ÇİKOLATA","KÜTÜPHANE","ARKADAŞLIK","KAPLUMBAĞA","MACERA"];
-var LV=[{t:"Ana harfler",g:1},{t:"Yeni harfler",g:2},{t:"Daha çok harf",g:3},{t:"Harf ustası",g:4},{t:"Neredeyse hepsi",g:5},{t:"Tüm harfler",g:6},{t:"Rakamlar",g:6,d:1},{t:"Kısa kelimeler",W:w2,need:8},{t:"Orta kelimeler",W:w3,need:8},{t:"Uzun kelimeler",W:w4,need:8},{t:"Çok uzun kelimeler",W:w5,need:8},{t:"Klavye ustası",W:w2.concat(w3,w4,w5),need:10}];
+var groups=lang==="en"?["AEKLN","MOTRS","UIBDY","ZCGHP","VWFJ","QX"]:["AEKLN","MOTRS","UİBDY","ZCGHP","IVFJ","ÇŞÖÜĞ"];
+var w2=lang==="en"?["AT","IT","GO","TO","UP","IN","ON","CAT","DOG","SUN","HAT","CUP","SKY","RED","TOP","MAP","BOX"]:["AT","EV","EL","AY","SU","UN","İP","OK","ARI","KUŞ","BAL","GÜL","SÜT","DAĞ","YOL","KAR","TOP"];
+var w3=lang==="en"?["FROG","APPLE","BIRD","BOOK","FISH","PLANT","DESK","HOUSE","HORSE","SWEET","CLOUD","WATER"]:["KEDİ","ELMA","OKUL","KİTAP","BALIK","ÇİÇEK","MASA","KALEM","ARABA","ŞEKER","DENİZ","BULUT"];
+var w4=lang==="en"?["PAPER","MELON","FRIEND","RAINBOW","STUDENT","STREET","KEYBOARD","GARDEN"]:["DEFTER","KARPUZ","ARKADAŞ","KELEBEK","YAĞMUR","ÖĞRENCİ","SOKAK","KLAVYE"];
+var w5=lang==="en"?["COMPUTER","TEACHER","ELEPHANT","CHOCOLATE","LIBRARY","FRIENDSHIP","TORTOISE","ADVENTURE"]:["BİLGİSAYAR","ÖĞRETMEN","OKYANUS","ÇİKOLATA","KÜTÜPHANE","ARKADAŞLIK","KAPLUMBAĞA","MACERA"];
+var LV=[{t:text.levels[0],g:1},{t:text.levels[1],g:2},{t:text.levels[2],g:3},{t:text.levels[3],g:4},{t:text.levels[4],g:5},{t:text.levels[5],g:6},{t:text.levels[6],g:6,d:1},{t:text.levels[7],W:w2,need:8},{t:text.levels[8],W:w3,need:8},{t:text.levels[9],W:w4,need:8},{t:text.levels[10],W:w5,need:8},{t:text.levels[11],W:w2.concat(w3,w4,w5),need:10}];
 var colors=["#ff5d73","#ffa23c","#ffd23c","#4cd9a0","#4cb5ff","#a97bff","#ff7bd0"];
 var S={on:false,score:0,popped:0,lives:5,level:1,balloons:[],parts:[],floats:[],t:0,spawn:0,combo:0,shake:0};
 var el={score:document.getElementById('score'),level:document.getElementById('level'),hearts:document.getElementById('hearts'),
@@ -91,11 +105,11 @@ function start(){
   el.overlay.classList.add('hidden');hud();last=performance.now();
 }
 function end(){
-  S.on=false;el.title.textContent="Oyun bitti!";
-  el.msg.textContent="Harika oynadın! "+S.score+" puan topladın ve "+S.level+". seviyeye ulaştın.";
-  el.go.textContent="Tekrar oyna";el.overlay.classList.remove('hidden');el.go.focus();
+  S.on=false;el.title.textContent=text.over;
+  el.msg.textContent=text.result(S.score,S.level);
+  el.go.textContent=text.again;el.overlay.classList.remove('hidden');el.go.focus();
 }
-function trKey(k){if(k.length!==1)return null;return k.toLocaleUpperCase('tr-TR')}
+function trKey(k){if(k.length!==1)return null;return k.toLocaleUpperCase(lang==='tr'?'tr-TR':'en-US')}
 
 document.addEventListener('keydown',function(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -115,8 +129,8 @@ document.addEventListener('keydown',function(e){
     beep(520+Math.min(S.combo,12)*45,.15,'triangle');
     if(S.inLevel>=(LV[S.level-1].need||10)){
       S.inLevel=0;
-      if(S.level<LV.length){S.level++;S.floats.push({x:W/2,y:H/2,t:1.8,txt:"Seviye "+S.level+"! 🎉",big:1});beep(880,.3,'square',.1)}
-      else{S.bonus++;S.floats.push({x:W/2,y:H/2,t:1.8,txt:"Daha hızlı! 🚀",big:1});beep(990,.3,'square',.1)}
+      if(S.level<LV.length){S.level++;S.floats.push({x:W/2,y:H/2,t:1.8,txt:text.levelUp(S.level),big:1});beep(880,.3,'square',.1)}
+      else{S.bonus++;S.floats.push({x:W/2,y:H/2,t:1.8,txt:text.faster,big:1});beep(990,.3,'square',.1)}
     }
     hud();
   }else{S.combo=0;S.shake=.2;beep(150,.15,'sawtooth',.08)}
@@ -172,7 +186,7 @@ function drawBalloon2(b){
   ctx.fillStyle="#fff";ctx.fillText(b.ch.slice(b.i),x+ctx.measureText(typed).width,b.y+2);
   ctx.textAlign="center";ctx.textBaseline="alphabetic";
 }
-drawHearts();requestAnimationFrame(loop);
+hud();requestAnimationFrame(loop);
 })();
 </script>
 </body>

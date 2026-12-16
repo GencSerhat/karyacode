@@ -42,7 +42,21 @@ h1{font-size:1.3rem;margin:0}
   <button class="reset" id="next" hidden style="background:var(--b)">Sonraki</button>
   <button class="reset" id="reset">Baştan başla</button>
 </div>
+<script src="../../i18n.js"></script>
 <script>
+const text=GameI18n.create({
+ tr:{title:"Peynir Avı – Fare Oyunu",heading:"🐭 Peynir Avı",choose:"Oyun seç",tabs:["👆 Tıkla","✋ Sürükle","⚡ Çift tıkla"],reset:"Baştan başla",level:"Seviye",
+  click:"Fare ile peynirlere TIKLA! Hepsini topla.",drag:"Peyniri tut, SÜRÜKLE ve fare deliğine bırak.",dbl:"Hediye kutusuna ÇOK HIZLI iki kere tıkla!",
+  finished:n=>"🎉 Seviye "+n+" bitti! Harikasın!",next:n=>"Seviye "+n+"’e geç ▶",complete:"🏆 Bu oyunun tüm seviyelerini bitirdin! Şampiyon fare sensin! Başka oyunu dene.",again:"Baştan oyna",double:"Bir kere değil, İKİ kere tıkla! ⚡",spider:"Dikkat! 🕷️ örümceğe dokunma!",avoid:" 🕷️ örümceklere dokunma!"},
+ en:{title:"Cheese Hunt – Mouse Game",heading:"🐭 Cheese Hunt",choose:"Choose a game",tabs:["👆 Click","✋ Drag","⚡ Double-click"],reset:"Start over",level:"Level",
+  click:"CLICK the cheeses with your mouse! Collect them all.",drag:"Hold the cheese, DRAG it and drop it into the mouse hole.",dbl:"Click the gift box twice VERY QUICKLY!",
+  finished:n=>"🎉 Level "+n+" complete! Great job!",next:n=>"Go to level "+n+" ▶",complete:"🏆 You finished every level of this game! You're a champion mouse! Try another game.",again:"Play again",double:"Click TWICE, not once! ⚡",spider:"Watch out! Don't touch the 🕷️ spider!",avoid:" Don't touch the 🕷️ spiders!"}
+});
+document.title=text.title;
+document.querySelector('h1').textContent=text.heading;
+document.querySelector('.tabs').setAttribute('aria-label',text.choose);
+document.querySelectorAll('.tabs button').forEach((button,i)=>button.textContent=text.tabs[i]);
+document.getElementById('reset').textContent=text.reset;
 const field=document.getElementById('field'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score'),lvlEl=document.getElementById('lvl'),nextBtn=document.getElementById('next');
 let mode='click',score=0,left=0,lvl={click:0,drag:0,dbl:0},movers=[],raf=0,done=false;
 const MAX=5;
@@ -51,7 +65,7 @@ const cfg={
  drag:{n:[2,3,4,5,6],hole:[150,130,110,100,90],speed:[0,0,0,1,1.8]},
  dbl:{n:[3,4,6,8,10],bad:[0,0,2,3,4],speed:[0,0,0,1,2]}
 };
-const texts={click:'Fare ile peynirlere TIKLA! Hepsini topla.',drag:'Peyniri tut, SÜRÜKLE ve fare deliğine bırak.',dbl:'Hediye kutusuna ÇOK HIZLI iki kere tıkla!'};
+const texts={click:text.click,drag:text.drag,dbl:text.dbl};
 function rnd(a,b){return Math.floor(a+Math.random()*(b-a))}
 function setScore(n){score=Math.max(0,n);scoreEl.textContent=score}
 function pop(x,y,t){const p=document.createElement('div');p.className='pop';p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';field.appendChild(p);setTimeout(()=>p.remove(),800)}
@@ -66,13 +80,13 @@ function loop(){const w=field.clientWidth,h=field.clientHeight;
 function place(el,pad){const w=field.clientWidth,h=field.clientHeight;el.style.left=rnd(10,Math.max(20,w-80))+'px';el.style.top=rnd(10,Math.max(20,h-pad))+'px'}
 function finish(){
   done=true;const L=lvl[mode];
-  if(L<MAX-1){msg.textContent='🎉 Seviye '+(L+1)+' bitti! Harikasın!';nextBtn.hidden=false;nextBtn.textContent='Seviye '+(L+2)+'’e geç ▶'}
-  else{msg.textContent='🏆 Bu oyunun tüm seviyelerini bitirdin! Şampiyon fare sensin! Başka oyunu dene.';nextBtn.hidden=false;nextBtn.textContent='Baştan oyna'}
+  if(L<MAX-1){msg.textContent=text.finished(L+1);nextBtn.hidden=false;nextBtn.textContent=text.next(L+2)}
+  else{msg.textContent=text.complete;nextBtn.hidden=false;nextBtn.textContent=text.again}
 }
 function start(){
   cancelAnimationFrame(raf);movers=[];done=false;nextBtn.hidden=true;
   field.innerHTML='';const L=lvl[mode],c=cfg[mode];
-  lvlEl.textContent='Seviye '+(L+1)+' / '+MAX;
+  lvlEl.textContent=text.level+' '+(L+1)+' / '+MAX;
   msg.textContent=texts[mode];
   if(mode==='click'){
     left=c.n[L];
@@ -94,11 +108,11 @@ function start(){
     left=c.n[L];
     const mk=(t,good)=>{const e=document.createElement('div');e.className='item';e.textContent=t;place(e,80);field.appendChild(e);addMover(e,c.speed[L]);
       if(good){e.addEventListener('dblclick',()=>{pop(e.offsetLeft,e.offsetTop,['🧀','⭐','🎈','🍀','🐭'][rnd(0,5)]);e.remove();setScore(score+3);if(--left===0)finish()});
-        e.addEventListener('click',()=>{if(!done)msg.textContent='Bir kere değil, İKİ kere tıkla! ⚡'})}
-      else e.addEventListener('dblclick',()=>{pop(e.offsetLeft,e.offsetTop,'😵');setScore(score-2);msg.textContent='Dikkat! 🕷️ örümceğe dokunma!'})};
+        e.addEventListener('click',()=>{if(!done)msg.textContent=text.double})}
+      else e.addEventListener('dblclick',()=>{pop(e.offsetLeft,e.offsetTop,'😵');setScore(score-2);msg.textContent=text.spider})};
     for(let i=0;i<c.n[L];i++)mk('🎁',true);
     for(let i=0;i<c.bad[L];i++)mk('🕷️',false);
-    if(c.bad[L])msg.textContent=texts.dbl+' 🕷️ örümceklere dokunma!';
+    if(c.bad[L])msg.textContent=texts.dbl+text.avoid;
   }
   raf=requestAnimationFrame(loop);
 }

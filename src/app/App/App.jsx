@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Header from '../../components/Header/Header.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
 import Home from '../../features/Home/Home.jsx';
@@ -23,6 +24,7 @@ const pages = {
 
 export default function App() {
   const [route, setRoute] = useState(() => getRoute(window.location.hash));
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     function updateRoute() {
@@ -37,6 +39,14 @@ export default function App() {
   const Page = route === null ? null : pages[route] || (route.startsWith('/game/') ? GamePlayer : null);
   const category = categories.find((item) => item.path === `#${route}`);
 
+  useEffect(() => {
+    const gameId = route?.startsWith('/game/') ? route.split('/')[3] : null;
+    const title = gameId ? t(`games.${gameId}.title`) : category ? t(`categories.${category.id}.title`) : route === '/about' ? t('navigation.about') : route === null ? t('common.notFound') : '';
+    document.documentElement.lang = i18n.resolvedLanguage;
+    document.title = title ? `${title} | Skillora` : 'Skillora';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+  }, [route, category, t, i18n.resolvedLanguage]);
+
   if (route === '/game' || route?.startsWith('/game/')) {
     return <GamePlayer key={route} />;
   }
@@ -45,7 +55,7 @@ export default function App() {
     <div className={styles.app}>
       <Header route={route} />
       <main className={styles.main}>
-        {Page ? <Page /> : category ? <CategoryPage category={category} /> : <div className={styles.notFound}><h1>Sayfa bulunamadı</h1><p>Aradığın sayfa burada değil. <a href="#/">Anasayfaya dön</a>.</p></div>}
+        {Page ? <Page /> : category ? <CategoryPage category={category} /> : <div className={styles.notFound}><h1>{t('common.notFound')}</h1><p>{t('common.notFoundBody')} <a href="#/">{t('common.backHome')}</a>.</p></div>}
       </main>
       <Footer />
     </div>

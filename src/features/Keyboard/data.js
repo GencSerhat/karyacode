@@ -1,6 +1,7 @@
 export const keyboardGames = [
   {
     id: 'klavye-sehri',
+    supportsEnglish: true,
     title: 'Klavye Şehri',
     description: 'Harfleri ve kelimeleri yaz, puan kazan ve hayalindeki şehri inşa et!',
     level: '40 Yapı',
@@ -9,6 +10,7 @@ export const keyboardGames = [
   },
   {
     id: 'kozmik-kurye',
+    supportsEnglish: true,
     title: 'Kozmik Kurye',
     description: 'Klavyenle uzay gemini yönet, gezegenleri keşfet ve galaksiler arası teslimatları tamamla!',
     level: '12 Gezegen · 240 Görev',
@@ -17,6 +19,7 @@ export const keyboardGames = [
   },
   {
     id: 'lezzet-ekspresi',
+    supportsEnglish: true,
     title: 'Lezzet Ekspresi',
     description: 'Klavyeni kullanarak nefis yemekler hazırla, siparişleri tamamla ve restoranını geliştir!',
     level: '60 Sipariş',
@@ -25,9 +28,10 @@ export const keyboardGames = [
   },
   {
     id: 'balloon-pop',
+    supportsEnglish: true,
     title: 'Balon Patlat',
     description: 'Doğru tuşlara basarak renkli balonları patlat, harflerden kelimelere uzanan eğlenceli görevleri tamamla.',
-    level: '48 Seviye',
+    level: '12 Seviye',
     file: 'games/keyboard/balloon-pop/index.html',
     image: 'images/games/keyboard/balloon-pop.webp',
   },

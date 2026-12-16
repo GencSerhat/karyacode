@@ -1,0 +1,29 @@
+{
+  "navigation": { "home": "Home", "about": "About", "main": "Main navigation", "open": "Open menu", "close": "Close menu", "language": "Choose language" },
+  "home": { "heading": "Play, Explore,", "accent": "Learn!", "intro": "Build digital skills and discover new worlds through fun games.", "action": "Explore Games", "free": "Free · No account needed", "categories": "What would you like to explore?" },
+  "common": { "explore": "Explore", "play": "Play", "imageError": "Image could not be loaded", "homeLink": "Skillora home", "categoryList": "{{title}} list", "emptyTitle": "New games are on the way!", "emptyBody": "There are no games in this category yet. Come back to explore soon.", "backCategories": "Back to categories", "notFound": "Page not found", "notFoundBody": "The page you are looking for is not here.", "backHome": "Back to home" },
+  "footer": { "line1": "Follow your curiosity and explore through play.", "line2": "The most fun way to learn starts here.", "explore": "Explore", "tagline": "A free educational games platform." },
+  "about": { "eyebrow": "About Skillora", "heading": "A journey of discovery", "accent": "that starts with curiosity.", "intro": "Skillora is a free educational games platform designed to help children develop digital skills while having fun.", "mission": "We bring play, exploration and learning together and make them accessible to everyone. No account is needed; just bring your curiosity.", "action": "Explore categories" },
+  "player": { "back": "Back to Games", "restart": "Restart", "restartLabel": "Restart game", "fullscreen": "Fullscreen", "fullscreenError": "Could not enter fullscreen. Check your browser settings and try again.", "empty": "No game selected", "untranslated": "This game has not yet been translated into English; its content is in Turkish." },
+  "meta": { "description": "Skillora is an educational games platform that helps children develop digital skills through fun, free games." },
+  "categories": {
+    "mouse": { "title": "Mouse Games", "description": "Clicking, dragging and hand-eye coordination.", "detail": "Click, drag and explore. Build your hand-eye coordination with every game." },
+    "keyboard": { "title": "Keyboard Games", "description": "Keyboard skills and fast, accurate typing.", "detail": "Discover the keys, pick up speed and build your typing skills through play." },
+    "coding": { "title": "Coding Games", "description": "Algorithms, problem-solving and logical thinking.", "detail": "Think step by step, create solutions and take your first steps into coding." }
+  },
+  "games": {
+    "robo-planet": { "title": "Robo Planet", "description": "Collect energy crystals, help your robot and save the planet!", "level": "10 Levels" },
+    "lumina-2": { "title": "Lumina II – The Lost Kingdom of Light", "description": "Explore magical worlds, follow the fireflies and save the lost kingdom of light!", "level": "5 Worlds · 50 Missions" },
+    "chroma-studio": { "title": "Chroma Studio", "description": "Create your own art with colorful sand and let your imagination run free!", "level": "Free Design" },
+    "cheese-hunt": { "title": "Cheese Hunt", "description": "Collect and drag cheese, open surprise boxes and improve your mouse skills.", "level": "Surprise Levels" },
+    "klavye-sehri": { "title": "Keyboard City", "description": "Type letters and words, earn points and build the city of your dreams!", "level": "40 Buildings" },
+    "kozmik-kurye": { "title": "Cosmic Courier", "description": "Use your keyboard to fly your spaceship, explore planets and complete deliveries across the galaxy!", "level": "12 Planets · 240 Missions" },
+    "lezzet-ekspresi": { "title": "Flavor Express", "description": "Use your keyboard to prepare delicious food, complete orders and grow your restaurant!", "level": "60 Orders" },
+    "balloon-pop": { "title": "Balloon Pop", "description": "Press the right keys to pop colorful balloons and complete fun letter and word challenges.", "level": "12 Levels" },
+    "robot-quest": { "title": "Robot Quest Academy", "description": "Learn robot commands, complete missions and beat every level of the Academy!", "level": "100 Missions" },
+    "codeshift": { "title": "CodeShift", "description": "Move boxes with code blocks and discover loops and conditions in the algorithm lab!", "level": "50 Levels" },
+    "robot-journey": { "title": "Robot Journey", "description": "Guide the robot to its goal using commands, loops and conditions across 60 levels.", "level": "60 Levels" },
+    "kodilab": { "title": "KodiLab – Algorithm Adventure", "description": "Combine command blocks, guide Kodi and solve algorithm puzzles.", "level": "50 Levels" },
+    "tuylu-yolcu": { "title": "Pofuduk’s Star Trail", "description": "Arrange arrow commands, collect stars and guide Pofuduk to the goal.", "level": "30 Levels" }
+  }
+}

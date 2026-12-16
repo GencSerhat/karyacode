@@ -1,9 +1,11 @@
 import Button from '../../../../components/Button/Button.jsx';
 import CoverImage from '../../../../components/CoverImage/CoverImage.jsx';
 import { heroImage } from '../../data.js';
+import { useTranslation } from 'react-i18next';
 import styles from './Hero.module.css';
 
 export default function Hero() {
+  const { t } = useTranslation();
   function showCategories() {
     document.getElementById('categories')?.scrollIntoView();
   }
@@ -11,10 +13,10 @@ export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.copy}>
-        <h1 id="hero-heading">Oyna, Keşfet, <span>Öğren!</span></h1>
-        <p>Eğlenceli oyunlarla dijital becerilerini geliştir, yeni dünyalar keşfet.</p>
-        <div className={styles.actions}><Button onClick={showCategories}>Oyunları Keşfet <span aria-hidden="true">↗</span></Button></div>
-        <div className={styles.free}>Ücretsiz · Üyelik gerektirmez</div>
+        <h1 id="hero-heading">{t('home.heading')} <span>{t('home.accent')}</span></h1>
+        <p>{t('home.intro')}</p>
+        <div className={styles.actions}><Button onClick={showCategories}>{t('home.action')} <span aria-hidden="true">↗</span></Button></div>
+        <div className={styles.free}>{t('home.free')}</div>
       </div>
       <div className={styles.visual}>
         <CoverImage src={heroImage} className={styles.image} />

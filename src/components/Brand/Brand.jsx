@@ -1,10 +1,12 @@
 import { brand } from '../../config/brand.js';
+import { useTranslation } from 'react-i18next';
 import styles from './Brand.module.css';
 
 export default function Brand() {
   const name = brand.name.toLocaleLowerCase('en-US');
+  const { t } = useTranslation();
   return (
-    <a className={styles.brand} href="#/" aria-label={`${brand.name} anasayfa`}>
+    <a className={styles.brand} href="#/" aria-label={t('common.homeLink')}>
       <span className={styles.mark} aria-hidden="true"><span /></span>
       <span>{name.slice(0, brand.logoAccentStart)}<span className={styles.nova}>{name.slice(brand.logoAccentStart)}</span><span className={styles.dot}>.</span></span>
     </a>

@@ -1,6 +1,7 @@
 export const mouseGames = [
   {
     id: 'robo-planet',
+    supportsEnglish: true,
     title: 'Robo Planet',
     description: 'Enerji kristallerini topla, robotuna yardım et ve gezegeni kurtar!',
     level: '10 Seviye',
@@ -11,6 +12,7 @@ export const mouseGames = [
   },
   {
     id: 'lumina-2',
+    supportsEnglish: true,
     title: 'Lumina II – Kayıp Işık Krallığı',
     description: 'Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!',
     level: '5 Dünya · 50 Görev',
@@ -21,6 +23,7 @@ export const mouseGames = [
   },
   {
     id: 'chroma-studio',
+    supportsEnglish: true,
     title: 'Chroma Studio',
     description: 'Renkli kumlarla kendi sanat eserini oluştur ve hayal gücünü özgür bırak!',
     level: 'Serbest Tasarım',
@@ -31,6 +34,7 @@ export const mouseGames = [
   },
   {
     id: 'cheese-hunt',
+    supportsEnglish: true,
     title: 'Peynir Avı',
     description: 'Peynirleri topla, sürükle ve sürpriz kutuları aç! Mouse kullanma becerilerini geliştir.',
     level: 'Sürpriz Seviyeleri',

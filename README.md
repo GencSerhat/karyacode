@@ -6,6 +6,8 @@
 
 ## ✨ Oyunlar
 
+Platformda üç kategoride toplam 13 oyun bulunur.
+
 | Kategori | Oyunlar |
 |----------|---------|
 | 🖱️ Mouse | Robo Planet, Lumina II – Kayıp Işık Krallığı, Chroma Studio, Peynir Avı |
@@ -15,13 +17,18 @@
 ## 🚀 Hızlı Başlangıç
 
 ### Kurulum
+
+Node.js 20.x için en az 20.19, 22 ve üzeri sürümler için en az 22.12 kullanın.
+
 ```sh
-npm install
+npm ci
 npm run dev      # Geliştirme sunucusu
 npm test         # Testleri çalıştır
 npm run build    # Üretim build'i
 npm run preview  # Build'i önizle
 ```
+
+KodiLab'ın yerel Tailwind CSS dosyası `npm run build` sırasında yeniden oluşturulur. Oyun arayüzündeki Tailwind sınıflarını değiştirdikten sonra yalnızca bu dosyayı güncellemek için `npm run build:kodilab-css` çalıştırın. Oyun, Tailwind CDN'ine ihtiyaç duymaz.
 
 ## 📁 Proje Yapısı
 
@@ -54,7 +61,7 @@ skillora/
 - **Feature-based**: Her oyun kategorisi (`Mouse`, `Keyboard`, `Coding`, `Home`, `GamePlayer`, `About`) ayrı feature modülü
 - **Component-based**: Paylaşılan componentler (`GameCard`, `CoverImage`, `CategoryPage`, `Header`, `Footer`, `Button`) merkezi `src/components/`
 - **CSS Modules**: Her component kendi stil dosyasına sahip
-- **Responsive Design**: Tüm oyunlar mobil ve masaüstü uyumlu
+- **Responsive Design**: Site arayüzü farklı ekran boyutlarına uyum sağlar
 - **Oyun Yönetimi**: Oyunlar orijinal dosyalarıyla `public/games/<kategori>/<oyun>/` altında bağımsız tutulur
 
 ## 🎯 Kategori ve Veri Yönetimi
@@ -66,6 +73,12 @@ skillora/
   - `src/features/Coding/data.js`
   - `src/features/Home/data.js` (Hero görseli)
 - **Marka Yapılandırması**: `src/config/brand.js` – Site başlığı, açıklaması, logo
+
+## 🌍 Dil desteği
+
+Site ve 13 oyun Türkçe ve İngilizceyi destekler. İlk dil tarayıcı dilinden belirlenir; header üzerinden değiştirilen tercih yerel depolamada saklanır. Site çevirileri `src/i18n/tr.json` ve `src/i18n/en.json` dosyalarındadır. Oynatıcı seçili dili oyun URL'sine `lang=tr` veya `lang=en` olarak ekler. Oyunlar ortak `public/games/i18n.js` aracılığıyla bu parametreyi okur; bağımsız açıldıklarında parametre yoksa Türkçe kullanırlar.
+
+Mouse, Klavye ve Kodlama kategorilerindeki oyunlarda Türkçe ve İngilizce oyun içi metinler bulunur. Yeni bir oyunun İngilizce çevirisi tamamlandığında ilgili kategori verisinde `supportsEnglish` işaretlenir; aksi takdirde İngilizce arayüzde oynatıcı bir uyarı gösterir. İngilizce oyun kapakları eklenene kadar mevcut kapaklar kullanılır.
 
 ## 🎨 Stil ve Tasarım
 
@@ -81,9 +94,10 @@ Proje otomatik olarak GitHub Pages üzerinden `https://gencserhat.github.io/skil
 ### Dağıtım Akışı (GitHub Actions)
 1. `main` branch'e push yapıldığında
 2. GitHub Actions (`deploy.yml`):
+   - Node.js 20 kurar ve `npm ci` çalıştırır
    - Testleri çalıştırır
    - Projeyi build eder (`dist/`)
-   - GitHub Pages'e dağıtır
+   - `dist/` çıktısını GitHub Pages artifact'i olarak yükler ve dağıtır
 
 ### Yapılandırma
 - **Base URL**: `/skillora/` (vite.config.js)
@@ -137,6 +151,10 @@ Testler şunları doğrular:
 - ✅ Tüm görseller yerel WebP veya PNG dosyaları
 - ✅ Navigasyon linkleri çalışıyor
 - ✅ Oynatıcı rotaları doğru çalışıyor
+- ✅ Site ve oyun dil sözlükleri, dil seçimi ve klavye oyunlarının İngilizce kelime havuzları kontrol ediliyor
+- ✅ KodiLab'ın 50 bölümü oyun motoruyla üç yıldızlı çözümler için doğrulanıyor
+
+Bu testler tüm oyunların görsel ve etkileşimli tarayıcı kontrollerinin yerini tutmaz.
 
 ## 🤝 Katkıda Bulunma
 

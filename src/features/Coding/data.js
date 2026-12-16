@@ -1,15 +1,17 @@
 export const codingGames = [
   {
     id: 'robot-quest',
+    supportsEnglish: true,
     title: 'Robot Quest Academy',
     description: 'Robot komutlarını öğren, görevleri tamamla ve Akademi\'nin tüm seviyelerini geç!',
-    level: '15 Görev',
+    level: '100 Görev',
     skills: 'Temel programlama, komut sırası, algoritma',
     file: 'games/coding/robot-quest/index.html',
     image: 'images/games/coding/robot-quest.webp',
   },
   {
     id: 'codeshift',
+    supportsEnglish: true,
     title: 'CodeShift',
     description: 'Algoritma laboratuvarında kod yapı taşlarıyla kutuları kaydır, döngüler ve koşulları keşfet!',
     level: '50 Bölüm',
@@ -19,6 +21,7 @@ export const codingGames = [
   },
   {
     id: 'robot-journey',
+    supportsEnglish: true,
     title: 'Robot Yolculuğu',
     description: 'Komutları, döngüleri ve koşulları kullanarak robotu hedefe ulaştır. 60 farklı seviyede algoritma becerilerini geliştir.',
     level: '60 Seviye',
@@ -28,6 +31,7 @@ export const codingGames = [
   },
   {
     id: 'kodilab',
+    supportsEnglish: true,
     title: 'KodiLab – Algoritma Macerası',
     description: 'Komut bloklarını birleştir, Kodi’yi yönlendir ve algoritma bulmacalarını çöz.',
     level: '50 Bölüm',
@@ -37,6 +41,7 @@ export const codingGames = [
   },
   {
     id: 'tuylu-yolcu',
+    supportsEnglish: true,
     title: 'Pofuduk’un Yıldız Rotası',
     description: 'Ok komutlarını sırala, yıldızları topla ve Pofuduk’u hedefe ulaştır.',
     level: '30 Seviye',

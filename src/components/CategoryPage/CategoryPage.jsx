@@ -1,23 +1,26 @@
 import Button from '../Button/Button.jsx';
 import GameCard from '../GameCard/GameCard.jsx';
+import { useTranslation } from 'react-i18next';
 import styles from './CategoryPage.module.css';
 
 export default function CategoryPage({ category }) {
+  const { t } = useTranslation();
+  const title = t(`categories.${category.id}.title`);
   return (
     <div className={styles.page}>
       <div className={styles.intro}>
-          <h1>{category.title}</h1>
-          <p>{category.detail}</p>
+          <h1>{title}</h1>
+          <p>{t(`categories.${category.id}.detail`)}</p>
       </div>
-      <section className={styles.games} aria-label={`${category.title} listesi`}>
+      <section className={styles.games} aria-label={t('common.categoryList', { title })}>
         {category.games.length > 0 ? (
           <div className={styles.grid}>{category.games.map((game) => <GameCard key={game.id} game={game} href={game.href || `#/game/${category.id}/${game.id}`} />)}</div>
         ) : (
           <div className={styles.empty}>
             <span className={styles.emptyIcon} aria-hidden="true">✦</span>
-            <h3>Yeni oyunlar yolda!</h3>
-            <p>Bu kategoride henüz oyun yok. Yeni keşifler için tekrar uğra.</p>
-            <Button href="#/" variant="secondary">Kategorilere dön <span aria-hidden="true">↗</span></Button>
+            <h3>{t('common.emptyTitle')}</h3>
+            <p>{t('common.emptyBody')}</p>
+            <Button href="#/" variant="secondary">{t('common.backCategories')} <span aria-hidden="true">↗</span></Button>
           </div>
         )}
       </section>

@@ -49,12 +49,29 @@ button{font:inherit;border:0;border-radius:12px;cursor:pointer;color:var(--text)
 </div>
 <div id="msg"></div>
 </main>
+<script src="../../i18n.js"></script>
 <script>
+const text=GameI18n.create({
+ tr:{title:"Robot Yolculuğu",run:"▶️ Çalıştır",sections:[
+  {n:"1. Komutlar 🧭",h:"Okları sırayla diz ve robotu ⭐’a götür."},
+  {n:"2. Döngüler 🔁",h:"🔁3 sonraki komutları 3 kez tekrarlar. ⏹ döngüyü bitirir. Az komutla çöz!"},
+  {n:"3. Koşullar 🧱",h:"♾️ yıldıza varana kadar tekrarlar. 🧱➡️ = sağında duvar varsa. ✅➡️ = sağı boşsa. Bunların içine komut koy, ⏹ ile bitir."}],
+  goal:"Yıldıza ulaş!",repeat:n=>"Tekrar et! En fazla "+n+" komut.",conditional:(easy,n)=>(easy?"Duvara kadar git, sonra dön! ":"Koşul kullan! ")+"En fazla "+n+" komut.",
+  level:"Seviye",press:"Düğmelere bas!",limit:n=>"En fazla "+n+" komut kullanabilirsin!",great:"🎉 Harika!",completed:"🏆 Bölümü bitirdin! Sıradaki bölüme geç.",
+  crash:"Ay! Robot çarptı 💥",long:"Çok uzun sürdü, döngüyü kontrol et 🔄",failed:"Yıldıza ulaşamadı. Tekrar dene! 🙂"},
+ en:{title:"Robot Journey",run:"▶️ Run",sections:[
+  {n:"1. Commands 🧭",h:"Put the arrows in order and guide the robot to the ⭐."},
+  {n:"2. Loops 🔁",h:"🔁3 repeats the following commands 3 times. ⏹ ends the loop. Solve it with fewer commands!"},
+  {n:"3. Conditions 🧱",h:"♾️ repeats until reaching the star. 🧱➡️ means a wall is on the right. ✅➡️ means the right is clear. Put commands inside and end with ⏹."}],
+  goal:"Reach the star!",repeat:n=>"Repeat! Use at most "+n+" commands.",conditional:(easy,n)=>(easy?"Go to the wall, then turn! ":"Use a condition! ")+"Use at most "+n+" commands.",
+  level:"Level",press:"Press the buttons!",limit:n=>"You can use at most "+n+" commands!",great:"🎉 Great job!",completed:"🏆 You finished this section! Move on to the next one.",
+  crash:"Oh no! The robot crashed 💥",long:"That took too long. Check the loop 🔄",failed:"The robot didn't reach the star. Try again! 🙂"}
+});
+document.title=text.title;
+document.querySelector("h1").textContent="🤖 "+text.title;
+document.getElementById("run").textContent=text.run;
 const A={U:"⬆️",D:"⬇️",L:"⬅️",R:"➡️"},V={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]},$=id=>document.getElementById(id);
-const SEC=[
-{n:"1. Komutlar 🧭",h:"Okları sırayla diz ve robotu ⭐’a götür."},
-{n:"2. Döngüler 🔁",h:"🔁3 sonraki komutları 3 kez tekrarlar. ⏹ döngüyü bitirir. Az komutla çöz!"},
-{n:"3. Koşullar 🧱",h:"♾️ yıldıza varana kadar tekrarlar. 🧱➡️ = sağında duvar varsa. ✅➡️ = sağı boşsa. Bunların içine komut koy, ⏹ ile bitir."}];
+const SEC=text.sections;
 function rg(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function place(P,W,rnd){const a=P.map(x=>x[0]),b=P.map(x=>x[1]),r0=Math.min(...a),c0=Math.min(...b),h=Math.max(...a)-r0+1,w=Math.max(...b)-c0+1,S=Math.max(5,h,w),or=-r0+Math.floor(rnd()*(S-h+1)),oc=-c0+Math.floor(rnd()*(S-w+1)),m=x=>[x[0]+or,x[1]+oc],ws=new Set();
  W.map(m).forEach(x=>{if(x[0]>=0&&x[1]>=0&&x[0]<S&&x[1]<S)ws.add(x+"")});const Q=P.map(m);return{S,w:ws,P:Q,st:Q[0],g:Q[Q.length-1]}}
@@ -62,17 +79,17 @@ function dec(L,n,rnd){const ps=new Set(L.P.map(x=>x+""));let g=0;while(n>0&&g++<
 function gen(s,i){const rnd=rg(s*100+i+7),R=n=>Math.floor(rnd()*n);let L;
  if(s==0){const S=i<7?5:i<14?6:7,n=2+Math.floor(i*.55);let p;
   for(let k=0;k<300;k++){const q=[[R(S),R(S)]],seen=new Set([q[0]+""]);for(let j=0;j<n;j++){const l=q[q.length-1],o=Object.values(V).map(v=>[l[0]+v[0],l[1]+v[1]]).filter(x=>x[0]>=0&&x[1]>=0&&x[0]<S&&x[1]<S&&!seen.has(x+""));if(!o.length)break;const x=o[R(o.length)];q.push(x);seen.add(x+"")}p=q;if(q.length>n)break}
-  L={S,P:p,w:new Set(),st:p[0],g:p[p.length-1],lim:30,t:"Yıldıza ulaş!"};dec(L,Math.floor(i/2),rnd)}
+  L={S,P:p,w:new Set(),st:p[0],g:p[p.length-1],lim:30,t:text.goal};dec(L,Math.floor(i/2),rnd)}
  else if(s==1){const pats=[["R"],["D"],["L"],["U"],["R","D"],["D","R"],["R","U"],["L","D"],["R","R","D"],["D","D","R"],["R","D","D"]],pat=i<6?pats[R(i<3?2:4)]:pats[4+R(7)],ds=Object.keys(V),
    pre=i>=8?[ds[R(4)]]:[],suf=i>=14?[ds[R(4)]]:[];let k=3+R(3);const build=()=>{const mv=[...pre];for(let j=0;j<k;j++)mv.push(...pat);mv.push(...suf);const P=[[0,0]];mv.forEach(d=>{const l=P[P.length-1];P.push([l[0]+V[d][0],l[1]+V[d][1]])});return P};
    let P=build();const sz=P=>Math.max(Math.max(...P.map(x=>x[0]))-Math.min(...P.map(x=>x[0])),Math.max(...P.map(x=>x[1]))-Math.min(...P.map(x=>x[1])))+1;
    while(sz(P)>7&&k>2){k--;P=build()}
-   L=place(P,[],rnd);L.lim=pre.length+suf.length+pat.length+1;L.t="Tekrar et! En fazla "+L.lim+" komut.";dec(L,Math.floor(i/3),rnd)}
+   L=place(P,[],rnd);L.lim=pre.length+suf.length+pat.length+1;L.t=text.repeat(L.lim);dec(L,Math.floor(i/3),rnd)}
  else{const pr=[["R","D"],["D","R"],["L","D"],["R","U"],["D","L"],["U","R"],["L","U"],["U","L"]][R(i<6?2:8)],[a,b]=pr;let m=1+Math.floor(i/3);if(m>5)m=5;const rm=i<10?2:3;
   let P,W;for(;;){P=[[0,0]];W=[];for(let j=0;j<=m;j++){const r=1+R(rm);for(let q=0;q<r;q++){const l=P[P.length-1];P.push([l[0]+V[a][0],l[1]+V[a][1]])}
    if(j<m){const l=P[P.length-1];W.push([l[0]+V[a][0],l[1]+V[a][1]]);P.push([l[0]+V[b][0],l[1]+V[b][1]])}}
    const h=Math.max(...P.map(x=>x[0]))-Math.min(...P.map(x=>x[0]))+1,w=Math.max(...P.map(x=>x[1]))-Math.min(...P.map(x=>x[1]))+1;if((h<=7&&w<=7)||m<2)break;m--}
-  L=place(P,W,rnd);L.lim=i<5?30:6;L.t=(i<5?"Duvara kadar git, sonra dön! ":"Koşul kullan! ")+"En fazla "+L.lim+" komut."}
+  L=place(P,W,rnd);L.lim=i<5?30:6;L.t=text.conditional(i<5,L.lim)}
  return L}
 function parse(t){let i=0;const blk=top=>{const a=[];while(i<t.length){const k=t[i];if(k.k=="end"){i++;if(top)continue;return a}const n={...k,i};i++;if(["rep","inf","if"].includes(k.k))n.b=blk(0);a.push(n)}return a};return blk(1)}
 function sim(L,prog){let pos=L.st,fr=[],done=0;const bl=(r,c)=>r<0||c<0||r>=L.S||c>=L.S||L.w.has(r+","+c);
@@ -99,18 +116,18 @@ function start(s,i){S=s;I=i;L=gen(s,i);prog=[];busy=0;msg("");$("menu").hidden=t
  $("grid").style.gridTemplateColumns=`repeat(${L.S},1fr)`;$("grid").style.setProperty("--f",Math.min(innerWidth,460)*.8/L.S*.55+"px");
  draw(L.st);list(-1)}
 const cnt=()=>prog.filter(t=>t.k!="end").length;
-function head(){$("lvl").textContent=SEC[S].n+" · Seviye "+(I+1)+"/20 · "+L.t+" ("+cnt()+"/"+L.lim+")"}
+function head(){$("lvl").textContent=SEC[S].n+" · "+text.level+" "+(I+1)+"/20 · "+L.t+" ("+cnt()+"/"+L.lim+")"}
 function draw(p,x){const g=$("grid");g.innerHTML="";for(let r=0;r<L.S;r++)for(let c=0;c<L.S;c++){const d=document.createElement("div");d.className="c";
  if(L.w.has(r+","+c)){d.classList.add("w");d.textContent="🧱"}else if(r==p[0]&&c==p[1])d.textContent=x?"💥":"🤖";else if(r==L.g[0]&&c==L.g[1])d.textContent="⭐";g.appendChild(d)}}
-function list(on){head();const e=$("prog");e.innerHTML=prog.length?"":"<span>Düğmelere bas!</span>";prog.forEach((t,i)=>{const s=document.createElement("span");s.className="chip"+(i===on?" on":"");s.textContent=lab(t);e.appendChild(s)})}
-function add(t){if(busy)return;if(t.k!="end"&&cnt()>=L.lim){msg("En fazla "+L.lim+" komut kullanabilirsin!");return}if(prog.length>=60)return;msg("");prog.push(t);list(-1)}
+function list(on){head();const e=$("prog");e.textContent=prog.length?"":text.press;prog.forEach((t,i)=>{const s=document.createElement("span");s.className="chip"+(i===on?" on":"");s.textContent=lab(t);e.appendChild(s)})}
+function add(t){if(busy)return;if(t.k!="end"&&cnt()>=L.lim){msg(text.limit(L.lim));return}if(prog.length>=60)return;msg("");prog.push(t);list(-1)}
 function del(){if(busy)return;prog.pop();msg("");list(-1)}
 function clr(){if(busy)return;prog=[];msg("");draw(L.st);list(-1)}
 function run(){if(busy||!prog.length)return;const r=sim(L,prog);busy=1;let j=0;msg("");draw(L.st);
  const t=setInterval(()=>{if(j>=r.fr.length){clearInterval(t);fin(r.done);return}const f=r.fr[j++];draw(f.p,f.x);list(f.i)},300)}
-function fin(d){if(d=="win"){done.add(S+"-"+I);try{localStorage.setItem("ry-done",JSON.stringify([...done]))}catch(e){}msg("🎉 Harika!");
-  setTimeout(()=>{if(I<19)start(S,I+1);else{menu();msg("🏆 Bölümü bitirdin! Sıradaki bölüme geç.")}},1300)}
- else{msg(d=="crash"?"Ay! Robot çarptı 💥":d=="long"?"Çok uzun sürdü, döngüyü kontrol et 🔄":"Yıldıza ulaşamadı. Tekrar dene! 🙂");busy=0;setTimeout(()=>{draw(L.st);list(-1)},900)}}
+function fin(d){if(d=="win"){done.add(S+"-"+I);try{localStorage.setItem("ry-done",JSON.stringify([...done]))}catch(e){}msg(text.great);
+  setTimeout(()=>{if(I<19)start(S,I+1);else{menu();msg(text.completed)}},1300)}
+ else{msg(d=="crash"?text.crash:d=="long"?text.long:text.failed);busy=0;setTimeout(()=>{draw(L.st);list(-1)},900)}}
 menu();
 </script>
 </body>

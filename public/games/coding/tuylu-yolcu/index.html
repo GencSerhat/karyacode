@@ -51,7 +51,16 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px
 <button class="arr" data-d="L">⬅️</button><button class="arr" data-d="U">⬆️</button><button class="arr" data-d="D">⬇️</button><button class="arr" data-d="R">➡️</button>
 </div>
 <div class="ctl" style="margin-top:10px"><button id="go">▶ Çalıştır</button><button id="rs">↺ Sıfırla</button></div>
+<script src="../../i18n.js"></script>
 <script>
+const text=GameI18n.create({
+ tr:{title:"Pofuduk’un Yıldız Rotası",pageTitle:"Pofuduk’un Yıldız Rotası – Kodlama Oyunu",run:"▶ Çalıştır",reset:"↺ Sıfırla",chapter:"Bölüm",level:"Seviye",guide:"Okları sıraya diz, sonra Çalıştır’a bas!",perfect:"Mükemmel! ",great:"Harika! ",reached:"Hedefe ulaştın. ",three:"Tüm yıldızları az komutla toplarsan 3 yıldız olur. ",finished:"Oyunu bitirdin! 🎉",next:"Hemen geç ▶",again:"Baştan oyna",wall:"Duvara çarptın! Sıfırla ve yeniden dene.",missed:"Hedefe ulaşamadın. Daha fazla komut ekle!"},
+ en:{title:"Pofuduk’s Star Trail",pageTitle:"Pofuduk’s Star Trail – Coding Game",run:"▶ Run",reset:"↺ Reset",chapter:"Chapter",level:"Level",guide:"Put the arrows in order, then press Run!",perfect:"Perfect! ",great:"Great job! ",reached:"You reached the goal. ",three:"Collect every star with fewer commands to earn 3 stars. ",finished:"You finished the game! 🎉",next:"Continue now ▶",again:"Play again",wall:"You hit a wall! Reset and try again.",missed:"You didn't reach the goal. Add more commands!"}
+});
+document.title=text.pageTitle;
+document.querySelector("h1").textContent="🌴 "+text.title+" 🌴";
+document.getElementById("go").textContent=text.run;
+document.getElementById("rs").textContent=text.reset;
 function gen(i){
  let seed=i*7919+13;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const C=Math.min(7+2*Math.floor(i/6),11),R=Math.min(5+2*Math.floor(i/8),9),T=Math.min(5+Math.round(i*.9),30);
@@ -99,9 +108,9 @@ function load(){
   r.forEach((ch,x)=>{const c=document.createElement("div");c.className="c "+(ch=="#"?"w":"p")+(ch=="G"?" g":"")+" t";c.id="c"+x+"_"+y;
    if(ch=="*")c.textContent="⭐";if(ch=="G")c.textContent="🏁";rw.appendChild(c)});b.appendChild(rw)});
  g.forEach((r,y)=>r.forEach((ch,x)=>{if(ch=="S"){pos=[x,y];g[y][x]="."}}));
- place();$("lv").textContent="Bölüm "+(Math.floor(lv/10)+1)+" · Seviye "+(lv%10+1)+" / 10";
+ place();$("lv").textContent=text.chapter+" "+(Math.floor(lv/10)+1)+" · "+text.level+" "+(lv%10+1)+" / 10";
  document.querySelectorAll("#st span").forEach(e=>e.classList.remove("on"));
- $("msg").textContent="Okları sıraya diz, sonra Çalıştır’a bas!";draw();
+ $("msg").textContent=text.guide;draw();
 }
 function place(){const b=$("board"),s=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--s"));
  const e=$("ball");e.style.left=(6+pos[0]*s)+"px";e.style.top=(6+pos[1]*s)+"px"}
@@ -131,10 +140,10 @@ $("go").onclick=async()=>{
   sfx.win();confetti();let s=1;if(got==total)s++;if(p.length<=L[lv].par)s++;
   document.querySelectorAll("#st span").forEach((e,i)=>e.classList.toggle("on",i<s));
   const last=lv==L.length-1;
-  $("msg").textContent=(s==3?"Mükemmel! ":"Harika! ")+"Hedefe ulaştın. "+(s<3?"Tüm yıldızları az komutla toplarsan 3 yıldız olur. ":"")+(last?"Oyunu bitirdin! 🎉":"");
-  if(!last){setTimeout(()=>{if(rid==my){lv++;load()}},2500);const n=document.createElement("button");n.textContent="Hemen geç ▶";n.style.marginLeft="8px";n.onclick=()=>{rid++;lv++;load()};$("msg").appendChild(n)}
-  else{const n=document.createElement("button");n.textContent="Baştan oyna";n.style.marginLeft="8px";n.onclick=()=>{lv=0;load()};$("msg").appendChild(n)}
- }else{if(!fail)sfx.lose();$("msg").textContent=fail?"Duvara çarptın! Sıfırla ve yeniden dene.":"Hedefe ulaşamadın. Daha fazla komut ekle!"}
+  $("msg").textContent=(s==3?text.perfect:text.great)+text.reached+(s<3?text.three:"")+(last?text.finished:"");
+  if(!last){setTimeout(()=>{if(rid==my){lv++;load()}},2500);const n=document.createElement("button");n.textContent=text.next;n.style.marginLeft="8px";n.onclick=()=>{rid++;lv++;load()};$("msg").appendChild(n)}
+  else{const n=document.createElement("button");n.textContent=text.again;n.style.marginLeft="8px";n.onclick=()=>{lv=0;load()};$("msg").appendChild(n)}
+ }else{if(!fail)sfx.lose();$("msg").textContent=fail?text.wall:text.missed}
 };
 $("snd").onclick=()=>{mute=!mute;$("snd").textContent=mute?"🔇":"🔊";if(!mute)sfx.add()};
 addEventListener("resize",()=>{if(!run){const p=prog;load();prog=p;draw()}});

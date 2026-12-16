@@ -1,0 +1,29 @@
+{
+  "navigation": { "home": "Anasayfa", "about": "Hakkımızda", "main": "Ana gezinme", "open": "Menüyü aç", "close": "Menüyü kapat", "language": "Dil seçimi" },
+  "home": { "heading": "Oyna, Keşfet,", "accent": "Öğren!", "intro": "Eğlenceli oyunlarla dijital becerilerini geliştir, yeni dünyalar keşfet.", "action": "Oyunları Keşfet", "free": "Ücretsiz · Üyelik gerektirmez", "categories": "Neyi keşfetmek istersin?" },
+  "common": { "explore": "Keşfet", "play": "Oyna", "imageError": "Görsel yüklenemedi", "homeLink": "Skillora anasayfa", "categoryList": "{{title}} listesi", "emptyTitle": "Yeni oyunlar yolda!", "emptyBody": "Bu kategoride henüz oyun yok. Yeni keşifler için tekrar uğra.", "backCategories": "Kategorilere dön", "notFound": "Sayfa bulunamadı", "notFoundBody": "Aradığın sayfa burada değil.", "backHome": "Anasayfaya dön" },
+  "footer": { "line1": "Merakını takip et, oyunlarla keşfet.", "line2": "Öğrenmenin en eğlenceli hali burada.", "explore": "Keşfet", "tagline": "Eğitime yönelik ücretsiz oyun platformu." },
+  "about": { "eyebrow": "Skillora hakkında", "heading": "Merakla başlayan", "accent": "bir keşif yolculuğu.", "intro": "Skillora, çocukların dijital becerilerini eğlenerek geliştirmesi için tasarlanmış ücretsiz bir eğitici oyun platformudur.", "mission": "Amacımız; oyun, keşif ve öğrenmeyi bir araya getirerek herkes için ulaşılabilir kılmak. Üyelik gerekmez, sadece merakını yanına alman yeterli.", "action": "Kategorileri keşfet" },
+  "player": { "back": "Oyunlara Dön", "restart": "Yeniden başlat", "restartLabel": "Oyunu yeniden başlat", "fullscreen": "Tam ekran", "fullscreenError": "Tam ekran açılamadı. Tarayıcı ayarlarını kontrol edip tekrar deneyin.", "empty": "Oyun seçilmedi", "untranslated": "Bu oyun henüz İngilizceye çevrilmedi; oyun içeriği Türkçedir." },
+  "meta": { "description": "Skillora, çocukların dijital becerilerini eğlenceli ve ücretsiz oyunlarla geliştirmesine yardımcı olan eğitici oyun platformudur." },
+  "categories": {
+    "mouse": { "title": "Mouse Oyunları", "description": "Tıklama, sürükleme ve el-göz koordinasyonu.", "detail": "Tıkla, sürükle ve keşfet. Her oyunda el-göz koordinasyonunu geliştir." },
+    "keyboard": { "title": "Klavye Oyunları", "description": "Klavye hâkimiyeti, hızlı ve doğru yazma.", "detail": "Tuşları keşfet, hızlan ve yazma becerilerini oyunlarla güçlendir." },
+    "coding": { "title": "Kodlama Oyunları", "description": "Algoritma, problem çözme ve mantıksal düşünme.", "detail": "Adım adım düşün, çözümler üret ve kodlamanın dünyasına ilk adımını at." }
+  },
+  "games": {
+    "robo-planet": { "title": "Robo Planet", "description": "Enerji kristallerini topla, robotuna yardım et ve gezegeni kurtar!", "level": "10 Seviye" },
+    "lumina-2": { "title": "Lumina II – Kayıp Işık Krallığı", "description": "Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!", "level": "5 Dünya · 50 Görev" },
+    "chroma-studio": { "title": "Chroma Studio", "description": "Renkli kumlarla kendi sanat eserini oluştur ve hayal gücünü özgür bırak!", "level": "Serbest Tasarım" },
+    "cheese-hunt": { "title": "Peynir Avı", "description": "Peynirleri topla, sürükle ve sürpriz kutuları aç! Mouse kullanma becerilerini geliştir.", "level": "Sürpriz Seviyeleri" },
+    "klavye-sehri": { "title": "Klavye Şehri", "description": "Harfleri ve kelimeleri yaz, puan kazan ve hayalindeki şehri inşa et!", "level": "40 Yapı" },
+    "kozmik-kurye": { "title": "Kozmik Kurye", "description": "Klavyenle uzay gemini yönet, gezegenleri keşfet ve galaksiler arası teslimatları tamamla!", "level": "12 Gezegen · 240 Görev" },
+    "lezzet-ekspresi": { "title": "Lezzet Ekspresi", "description": "Klavyeni kullanarak nefis yemekler hazırla, siparişleri tamamla ve restoranını geliştir!", "level": "60 Sipariş" },
+    "balloon-pop": { "title": "Balon Patlat", "description": "Doğru tuşlara basarak renkli balonları patlat, harflerden kelimelere uzanan eğlenceli görevleri tamamla.", "level": "12 Seviye" },
+    "robot-quest": { "title": "Robot Quest Academy", "description": "Robot komutlarını öğren, görevleri tamamla ve Akademi'nin tüm seviyelerini geç!", "level": "100 Görev" },
+    "codeshift": { "title": "CodeShift", "description": "Algoritma laboratuvarında kod yapı taşlarıyla kutuları kaydır, döngüler ve koşulları keşfet!", "level": "50 Bölüm" },
+    "robot-journey": { "title": "Robot Yolculuğu", "description": "Komutları, döngüleri ve koşulları kullanarak robotu hedefe ulaştır. 60 farklı seviyede algoritma becerilerini geliştir.", "level": "60 Seviye" },
+    "kodilab": { "title": "KodiLab – Algoritma Macerası", "description": "Komut bloklarını birleştir, Kodi’yi yönlendir ve algoritma bulmacalarını çöz.", "level": "50 Bölüm" },
+    "tuylu-yolcu": { "title": "Pofuduk’un Yıldız Rotası", "description": "Ok komutlarını sırala, yıldızları topla ve Pofuduk’u hedefe ulaştır.", "level": "30 Seviye" }
+  }
+}

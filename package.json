@@ -5,17 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:kodilab-css && vite build",
+    "build:kodilab-css": "tailwindcss -i public/games/coding/kodilab/tailwind.input.css -o public/games/coding/kodilab/tailwind.css --content public/games/coding/kodilab/index.html",
     "preview": "vite preview",
     "test": "node --test"
   },
   "dependencies": {
+    "i18next": "^26.3.4",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-i18next": "^16.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.1.0",
     "sharp": "^0.35.6",
+    "tailwindcss": "3.4.17",
     "vite": "^7.2.0"
   }
 }
