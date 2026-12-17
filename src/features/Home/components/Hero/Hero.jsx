@@ -16,7 +16,6 @@ export default function Hero() {
         <h1 id="hero-heading">{t('home.heading')} <span>{t('home.accent')}</span></h1>
         <p>{t('home.intro')}</p>
         <div className={styles.actions}><Button onClick={showCategories}>{t('home.action')} <span aria-hidden="true">↗</span></Button></div>
-        <div className={styles.free}>{t('home.free')}</div>
       </div>
       <div className={styles.visual}>
         <CoverImage src={heroImage} className={styles.image} />
