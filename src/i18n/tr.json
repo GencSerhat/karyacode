@@ -13,9 +13,10 @@
   },
   "games": {
     "robo-planet": { "title": "Robo Planet", "description": "Enerji kristallerini topla, robotuna yardım et ve gezegeni kurtar!", "level": "10 Seviye" },
-    "lumina-2": { "title": "Lumina II – Kayıp Işık Krallığı", "description": "Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!", "level": "5 Dünya · 50 Görev" },
+    "lumina-2": { "title": "Lumina – Kayıp Işık Krallığı", "description": "Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!", "level": "5 Dünya · 50 Görev" },
     "chroma-studio": { "title": "Chroma Studio", "description": "Renkli kumlarla kendi sanat eserini oluştur ve hayal gücünü özgür bırak!", "level": "Serbest Tasarım" },
     "cheese-hunt": { "title": "Peynir Avı", "description": "Peynirleri topla, sürükle ve sürpriz kutuları aç! Mouse kullanma becerilerini geliştir.", "level": "Sürpriz Seviyeleri" },
+    "deep-glow": { "title": "Derin Işık", "description": "Okyanusun karanlık derinliklerinde parlayan denizanasını yönlendir, planktonları topla, tehlikelerden kaç ve şok dalgalarıyla kendini koru.", "level": "Sonsuz Skor" },
     "klavye-sehri": { "title": "Klavye Şehri", "description": "Harfleri ve kelimeleri yaz, puan kazan ve hayalindeki şehri inşa et!", "level": "40 Yapı" },
     "kozmik-kurye": { "title": "Kozmik Kurye", "description": "Klavyenle uzay gemini yönet, gezegenleri keşfet ve galaksiler arası teslimatları tamamla!", "level": "12 Gezegen · 240 Görev" },
     "lezzet-ekspresi": { "title": "Lezzet Ekspresi", "description": "Klavyeni kullanarak nefis yemekler hazırla, siparişleri tamamla ve restoranını geliştir!", "level": "60 Sipariş" },

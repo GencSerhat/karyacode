@@ -13,9 +13,10 @@
   },
   "games": {
     "robo-planet": { "title": "Robo Planet", "description": "Collect energy crystals, help your robot and save the planet!", "level": "10 Levels" },
-    "lumina-2": { "title": "Lumina II – The Lost Kingdom of Light", "description": "Explore magical worlds, follow the fireflies and save the lost kingdom of light!", "level": "5 Worlds · 50 Missions" },
+    "lumina-2": { "title": "Lumina – The Lost Kingdom of Light", "description": "Explore magical worlds, follow the fireflies and save the lost kingdom of light!", "level": "5 Worlds · 50 Missions" },
     "chroma-studio": { "title": "Chroma Studio", "description": "Create your own art with colorful sand and let your imagination run free!", "level": "Free Design" },
     "cheese-hunt": { "title": "Cheese Hunt", "description": "Collect and drag cheese, open surprise boxes and improve your mouse skills.", "level": "Surprise Levels" },
+    "deep-glow": { "title": "Deep Glow", "description": "Guide a glowing jellyfish through the dark ocean depths, collect plankton, avoid dangerous creatures, and protect yourself with shockwaves.", "level": "Endless Score" },
     "klavye-sehri": { "title": "Keyboard City", "description": "Type letters and words, earn points and build the city of your dreams!", "level": "40 Buildings" },
     "kozmik-kurye": { "title": "Cosmic Courier", "description": "Use your keyboard to fly your spaceship, explore planets and complete deliveries across the galaxy!", "level": "12 Planets · 240 Missions" },
     "lezzet-ekspresi": { "title": "Flavor Express", "description": "Use your keyboard to prepare delicious food, complete orders and grow your restaurant!", "level": "60 Orders" },

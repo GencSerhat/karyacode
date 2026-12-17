@@ -13,7 +13,7 @@ export const mouseGames = [
   {
     id: 'lumina-2',
     supportsEnglish: true,
-    title: 'Lumina II – Kayıp Işık Krallığı',
+    title: 'Lumina – Kayıp Işık Krallığı',
     description: 'Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!',
     level: '5 Dünya · 50 Görev',
     age: '6–10 yaş',
@@ -41,6 +41,16 @@ export const mouseGames = [
     skills: 'Tıklama, sürükleme, hızlı refleks',
     file: 'games/mouse/cheese-hunt/index.html',
     image: 'images/games/mouse/cheese-hunt.webp',
+  },
+  {
+    id: 'deep-glow',
+    supportsEnglish: true,
+    title: 'Derin Işık',
+    description: 'Okyanusun karanlık derinliklerinde parlayan denizanasını yönlendir, planktonları topla, tehlikelerden kaç ve şok dalgalarıyla kendini koru.',
+    level: 'Sonsuz Skor',
+    skills: 'Mouse kontrolü, hızlı refleks ve el-göz koordinasyonu',
+    file: 'games/mouse/deep-glow/index.html',
+    image: 'images/games/mouse/deep-glow.png',
   },
 ];
 

@@ -6,11 +6,11 @@
 
 ## ✨ Oyunlar
 
-Platformda üç kategoride toplam 13 oyun bulunur.
+Platformda üç kategoride toplam 14 oyun bulunur: 5 Mouse, 4 Klavye ve 5 Kodlama.
 
 | Kategori | Oyunlar |
 |----------|---------|
-| 🖱️ Mouse | Robo Planet, Lumina II – Kayıp Işık Krallığı, Chroma Studio, Peynir Avı |
+| 🖱️ Mouse | Robo Planet, Lumina – Kayıp Işık Krallığı, Chroma Studio, Peynir Avı, Derin Işık |
 | ⌨️ Keyboard | Klavye Şehri, Kozmik Kurye, Lezzet Ekspresi, Balon Patlat |
 | 💻 Kodlama | Robot Quest Academy, CodeShift, Robot Yolculuğu, KodiLab – Algoritma Macerası, Pofuduk’un Yıldız Rotası |
 
@@ -76,7 +76,7 @@ skillora/
 
 ## 🌍 Dil desteği
 
-Site ve 13 oyun Türkçe ve İngilizceyi destekler. İlk dil tarayıcı dilinden belirlenir; header üzerinden değiştirilen tercih yerel depolamada saklanır. Site çevirileri `src/i18n/tr.json` ve `src/i18n/en.json` dosyalarındadır. Oynatıcı seçili dili oyun URL'sine `lang=tr` veya `lang=en` olarak ekler. Oyunlar ortak `public/games/i18n.js` aracılığıyla bu parametreyi okur; bağımsız açıldıklarında parametre yoksa Türkçe kullanırlar.
+Site ve 14 oyun Türkçe ve İngilizceyi destekler. İlk dil tarayıcı dilinden belirlenir; header üzerinden değiştirilen tercih yerel depolamada saklanır. Site çevirileri `src/i18n/tr.json` ve `src/i18n/en.json` dosyalarındadır. Oynatıcı seçili dili oyun URL'sine `lang=tr` veya `lang=en` olarak ekler. Oyunlar ortak `public/games/i18n.js` aracılığıyla bu parametreyi okur; bağımsız açıldıklarında parametre yoksa Türkçe kullanırlar.
 
 Mouse, Klavye ve Kodlama kategorilerindeki oyunlarda Türkçe ve İngilizce oyun içi metinler bulunur. Yeni bir oyunun İngilizce çevirisi tamamlandığında ilgili kategori verisinde `supportsEnglish` işaretlenir; aksi takdirde İngilizce arayüzde oynatıcı bir uyarı gösterir. İngilizce oyun kapakları eklenene kadar mevcut kapaklar kullanılır.
 
@@ -114,7 +114,8 @@ public/games/
 │   ├── robo-planet/index.html
 │   ├── lumina-2/index.html
 │   ├── chroma-studio/index.html
-│   └── cheese-hunt/index.html
+│   ├── cheese-hunt/index.html
+│   └── deep-glow/index.html
 ├── keyboard/
 │   ├── klavye-sehri/index.html
 │   ├── kozmik-kurye/index.html

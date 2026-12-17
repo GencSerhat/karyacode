@@ -4,11 +4,12 @@
 
 ### 1️⃣ Oyun Dosyaları ve Görselleri
 
-**Mouse Oyunları (4 oyun):**
+**Mouse Oyunları (5 oyun):**
 - ✅ Robo Planet (HTML + Görsel)
-- ✅ Lumina II – Kayıp Işık Krallığı (HTML + Görsel)
+- ✅ Lumina – Kayıp Işık Krallığı (HTML + Görsel)
 - ✅ Chroma Studio (HTML + Görsel)
 - ✅ Peynir Avı (HTML + Görsel)
+- ✅ Derin Işık (HTML + Görsel)
 
 **Keyboard Oyunları (4 oyun):**
 - ✅ Klavye Şehri (HTML + Görsel)
@@ -31,7 +32,7 @@
 **Hero Görseli:**
 - ✅ skillora-world.webp
 
-**Güncel envanter:** 13 oyun, 13 oyun kapak görseli, 3 kategori görseli ve 1 hero görseli.
+**Güncel envanter:** 14 oyun, 14 oyun kapak görseli, 3 kategori görseli ve 1 hero görseli.
 
 ### 2️⃣ GitHub Pages Uyumluluğu
 
@@ -215,7 +216,7 @@ GitHub'a push yapıldıktan sonra:
 
 ```
 Oyun Testleri:
-  ☐ Mouse Oyunları: Robo Planet, Lumina II, Chroma Studio, Peynir Avı
+  ☐ Mouse Oyunları: Robo Planet, Lumina, Chroma Studio, Peynir Avı, Derin Işık
   ☐ Keyboard Oyunları: Klavye Şehri, Kozmik Kurye, Lezzet Ekspresi, Balon Patlat
   ☐ Kodlama Oyunları: Robot Quest Academy, CodeShift, Robot Yolculuğu, KodiLab, Pofuduk’un Yıldız Rotası
   

@@ -57,7 +57,7 @@ public/images/games/
 | Oyun | Görsel Yolu | Boyut | Durum |
 |------|-----------|-------|-------|
 | Robo Planet | images/games/mouse/robo-planet.webp | 96KB | ✓ |
-| Lumina II – Kayıp Işık Krallığı | images/games/mouse/lumina-2.webp | 117KB | ✓ |
+| Lumina – Kayıp Işık Krallığı | images/games/mouse/lumina-2.webp | 117KB | ✓ |
 | Chroma Studio | images/games/mouse/chroma-studio.webp | 113KB | ✓ |
 | **Peynir Avı** | images/games/mouse/cheese-hunt.webp | 181KB | ✨ |
 
