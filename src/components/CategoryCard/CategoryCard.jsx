@@ -5,7 +5,7 @@ import styles from './CategoryCard.module.css';
 export default function CategoryCard({ category }) {
   const { t } = useTranslation();
   return (
-    <a className={styles.card} href={category.path}>
+    <a className={`${styles.card} ${styles[category.id] || ''}`} href={category.path}>
       <CategoryArtwork image={category.image} />
       <div className={styles.content}>
         <div className={styles.heading}><h3>{t(`categories.${category.id}.title`)}</h3></div>

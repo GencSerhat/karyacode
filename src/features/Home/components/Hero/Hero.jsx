@@ -12,6 +12,8 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
+      <span className={styles.sparkleOne} aria-hidden="true">✦</span>
+      <span className={styles.sparkleTwo} aria-hidden="true">✧</span>
       <div className={styles.copy}>
         <h1 id="hero-heading">{t('home.heading')} <span>{t('home.accent')}</span></h1>
         <p>{t('home.intro')}</p>

@@ -1,6 +1,6 @@
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 50px; padding: 0 21px; border: 0; border-radius: 10px; font-weight: 750; font-size: 14px; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .2s; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 16px; font-weight: 800; font-size: 15px; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .2s, box-shadow .2s; }
 .button:hover { transform: translateY(-2px); }
-.primary { color: var(--color-bg); background: var(--color-purple); }
+.primary { color: #fff; background: var(--color-purple); box-shadow: 0 7px 0 #5940bf, 0 10px 20px rgba(91, 67, 196, .2); }
 .primary:hover { background: var(--color-purple-hover); }
 .secondary { color: var(--color-text); background: var(--color-surface-raised); }
 .secondary:hover { background: var(--color-surface-hover); }

@@ -1,13 +1,25 @@
-.hero { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 35px; padding: 20px 0 0; }
-.copy h1 { margin: 0 0 10px; font-size: clamp(30px, 3.5vw, 45px); letter-spacing: -1.5px; line-height: 1.1; }
+.hero { position: relative; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 38px; overflow: hidden; padding: 42px; border: 2px solid #fff; border-radius: 30px; background: radial-gradient(circle at 8% 10%, #fff8df 0, transparent 38%), linear-gradient(125deg, #f1eaff 0%, #fff1de 100%); box-shadow: 0 16px 38px rgba(74, 56, 117, .1); }
+.sparkleOne, .sparkleTwo { position: absolute; z-index: 0; pointer-events: none; }
+.sparkleOne { top: 20px; left: 48%; color: var(--color-orange); font-size: 29px; }
+.sparkleTwo { right: 46%; bottom: 18px; color: var(--color-purple); font-size: 38px; }
+.copy { position: relative; z-index: 1; }
+.copy h1 { margin: 0 0 14px; font-size: clamp(34px, 4vw, 54px); letter-spacing: -2px; line-height: 1.08; }
 .copy h1 span { color: var(--color-purple); }
-.copy p { max-width: 500px; margin: 0; color: var(--color-muted); font-size: 15px; line-height: 1.5; }
-.actions { margin-top: 15px; }
+.copy p { max-width: 470px; margin: 0; color: var(--color-muted); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; }
+.actions { margin-top: 24px; }
 .free { margin-top: 9px; color: var(--color-muted); font-size: 12px; }
-.visual { position: relative; overflow: hidden; height: 190px; border: 1px solid var(--color-border-strong); border-radius: 16px; background: var(--color-surface-raised); }
+.visual { position: relative; z-index: 1; overflow: hidden; height: 280px; border: 6px solid #fff; border-radius: 26px; background: var(--color-surface-raised); box-shadow: 0 12px 26px rgba(39, 27, 86, .16); transform: rotate(1.5deg); }
 .image { height: 100%; }
 .image img { object-fit: cover; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr .8fr; gap: 22px; padding: 30px 26px; }
+  .visual { height: 230px; }
+}
 @media (max-width: 600px) {
-  .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 24px; }
-  .visual { height: 160px; }
+  .hero { grid-template-columns: 1fr; gap: 22px; padding: 30px 24px 26px; border-radius: 24px; }
+  .sparkleOne { top: 12px; left: auto; right: 20px; }
+  .sparkleTwo { right: 18px; bottom: 48%; }
+  .copy h1 { max-width: 420px; font-size: clamp(34px, 9vw, 46px); }
+  .visual { height: 190px; margin: 0 6px; transform: rotate(0); }
+  .actions { margin-top: 20px; }
 }

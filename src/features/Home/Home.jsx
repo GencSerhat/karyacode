@@ -12,7 +12,7 @@ export default function Home() {
       <section id="categories" className={styles.categories} aria-labelledby="categories-heading">
         <div className={styles.sectionHeading}>
           <div>
-            <h2 id="categories-heading">{t('home.categories')}</h2>
+            <h2 id="categories-heading">{t('home.categories')} <span aria-hidden="true">✦</span></h2>
           </div>
         </div>
         <div className={styles.grid}>{categories.map((category) => <CategoryCard key={category.id} category={category} />)}</div>
