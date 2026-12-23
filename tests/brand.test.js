@@ -11,5 +11,12 @@ test('HTML metadata is generated from the central brand configuration', async ()
 
   assert.ok(html.includes(`<title>${brand.name}</title>`));
   assert.ok(html.includes(`<meta name="description" content="${brandDescription}" />`));
+  assert.ok(html.includes(`<meta property="og:title" content="${brand.name}" />`));
+  assert.ok(html.includes(`<meta property="og:site_name" content="${brand.name}" />`));
+  assert.ok(html.includes(`<meta property="og:description" content="${brandDescription}" />`));
   assert.doesNotMatch(html, /%BRAND_(NAME|DESCRIPTION)%/);
+});
+
+test('GitHub Pages base matches the repository path', () => {
+  assert.equal(viteConfig.base, '/karyacode/');
 });

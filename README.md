@@ -1,8 +1,8 @@
-# 🎮 Skillora – Çocuklar İçin Eğitici Oyun Platformu
+# 🎮 KaryaCode – Çocuklar İçin Eğitici Oyun Platformu
 
 Çocukların dijital becerilerini (mouse, klavye, programlama) oyunlarla geliştirmesi için hazırlanmış, React ve Vite tabanlı ücretsiz eğitici oyun platformu.
 
-**🌍 Canlı Sürüm**: https://gencserhat.github.io/skillora/
+**🌍 Canlı Sürüm**: https://gencserhat.github.io/karyacode/
 
 ## ✨ Oyunlar
 
@@ -33,7 +33,7 @@ KodiLab'ın yerel Tailwind CSS dosyası `npm run build` sırasında yeniden olu�
 ## 📁 Proje Yapısı
 
 ```
-skillora/
+karyacode/
 ├── src/
 │   ├── app/              # Uygulama yapılandırması ve gezinme
 │   ├── components/       # Paylaşılan componentler (GameCard, CoverImage vb.)
@@ -51,7 +51,7 @@ skillora/
 │   └── workflows/
 │       └── deploy.yml    # GitHub Pages otomatik dağıtımı
 ├── tests/                # Test dosyaları
-├── vite.config.js        # Vite yapılandırması (base: '/skillora/')
+├── vite.config.js        # Vite yapılandırması (base: '/karyacode/')
 ├── package.json
 └── AGENTS.md             # Mimari kurallar ve tasarım prensipleri
 ```
@@ -89,7 +89,7 @@ Mouse, Klavye ve Kodlama kategorilerindeki oyunlarda Türkçe ve İngilizce oyun
 
 ## 🌐 GitHub Pages Dağıtımı
 
-Proje otomatik olarak GitHub Pages üzerinden `https://gencserhat.github.io/skillora/` adresinde yayınlanır.
+Proje otomatik olarak GitHub Pages üzerinden `https://gencserhat.github.io/karyacode/` adresinde yayınlanır.
 
 ### Dağıtım Akışı (GitHub Actions)
 1. `main` branch'e push yapıldığında
@@ -100,9 +100,11 @@ Proje otomatik olarak GitHub Pages üzerinden `https://gencserhat.github.io/skil
    - `dist/` çıktısını GitHub Pages artifact'i olarak yükler ve dağıtır
 
 ### Yapılandırma
-- **Base URL**: `/skillora/` (vite.config.js)
+- **Base URL**: `/karyacode/` (vite.config.js)
 - **Routing**: Hash-based (`#/` – sunucu-tarafı yönlendirmesiz)
 - **Static Assets**: Göreli yollar – GitHub Pages uyumlu
+- **Gelecekteki özel alan adı**: Alan adı etkinleştirildiğinde Vite `base` değeri dağıtım köküne göre güncellenmelidir. Henüz CNAME veya DNS yapılandırması yoktur.
+- **Kayıtlı dil tercihi**: Mevcut kullanıcı tercihlerini korumak için yerel depolamadaki eski `skillora-language` anahtarı kullanılmaya devam eder.
 
 ## 📋 Oyun Dosya Yönetimi
 

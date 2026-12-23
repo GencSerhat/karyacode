@@ -1,5 +1,7 @@
 # Yeni Oyunlar Entegrasyon Raporu
 
+Bu rapordaki envanter ve sonuçlar tarihsel kayıtlardır; marka ve dağıtım yolu güncellenmiştir.
+
 **Tarih**: 9 Aralık 2024
 **Durum**: ✅ TAMAMLANDI
 
@@ -7,7 +9,7 @@
 
 ## 📊 Özet
 
-Skillora platformuna 3 yeni HTML oyunu başarıyla entegre edilmiştir. Platform oyun envanteri **8 oyundan 11 oyuna** yükseltilmiştir.
+KaryaCode platformuna 3 yeni HTML oyunu başarıyla entegre edilmiştir. Platform oyun envanteri **8 oyundan 11 oyuna** yükseltilmiştir.
 
 | Kategori | Önceki | Yeni | Toplam |
 |----------|--------|-----|--------|
@@ -87,7 +89,7 @@ Skillora platformuna 3 yeni HTML oyunu başarıyla entegre edilmiştir. Platform
 - [x] Mevcut 8 oyuna müdahale edilmedi
 - [x] CSS Module mimarisi korundu
 - [x] GitHub Pages uyumluluğu korundu
-- [x] Vite base path (`/skillora/`) korundu
+- [x] Vite base path (`/karyacode/`) korundu
 - [x] Hash-based routing korundu
 
 ---
@@ -162,7 +164,7 @@ Yeni oyunlar aşağıdaki yapı ile kaydedilmiştir:
 ## 🌐 GitHub Pages Uyumluluğu
 
 - ✅ Tüm dosya yolları göreli (`games/...`, `images/...`)
-- ✅ Vite base: `/skillora/`
+- ✅ Vite base: `/karyacode/`
 - ✅ Hash-based routing: `#/mouse`, `#/keyboard`, `#/coding`
 - ✅ Iframe src yolları dinamik olarak hesaplanıyor
 - ✅ Build başarılı, deploy hazır

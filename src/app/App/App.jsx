@@ -11,6 +11,7 @@ import About from '../../features/About/About.jsx';
 import CategoryPage from '../../components/CategoryPage/CategoryPage.jsx';
 import { categories } from '../categories.js';
 import { getRoute } from '../routes.js';
+import { brand } from '../../config/brand.js';
 import styles from './App.module.css';
 
 const pages = {
@@ -43,8 +44,11 @@ export default function App() {
     const gameId = route?.startsWith('/game/') ? route.split('/')[3] : null;
     const title = gameId ? t(`games.${gameId}.title`) : category ? t(`categories.${category.id}.title`) : route === '/about' ? t('navigation.about') : route === null ? t('common.notFound') : '';
     document.documentElement.lang = i18n.resolvedLanguage;
-    document.title = title ? `${title} | Skillora` : 'Skillora';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+    document.title = title ? `${title} | ${brand.name}` : brand.name;
+    const description = t('meta.description');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
   }, [route, category, t, i18n.resolvedLanguage]);
 
   if (route === '/game' || route?.startsWith('/game/')) {

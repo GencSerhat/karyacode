@@ -14,6 +14,11 @@ test('browser language defaults to Turkish only for Turkish locales', () => {
 test('site translations have matching keys and cover all registered games', async () => {
   const tr = JSON.parse(await readFile(new URL('../src/i18n/tr.json', import.meta.url), 'utf8'));
   const en = JSON.parse(await readFile(new URL('../src/i18n/en.json', import.meta.url), 'utf8'));
+  for (const locale of [tr, en]) {
+    for (const text of [locale.common.homeLink, locale.about.eyebrow, locale.about.intro, locale.meta.description]) {
+      assert.match(text, /KaryaCode/);
+    }
+  }
   function keys(value, prefix = '') {
     return Object.entries(value).flatMap(([key, item]) => typeof item === 'object' ? keys(item, `${prefix}${key}.`) : [`${prefix}${key}`]);
   }

@@ -1,4 +1,6 @@
-# 🚀 Skillora v1.0 - Yayın Öncesi Rapor
+# 🚀 KaryaCode v1.0 - Yayın Öncesi Rapor
+
+Bu rapordaki test ve build sayıları ilk sürüme ait tarihsel kayıtlardır; marka ve dağıtım adresleri güncellenmiştir.
 
 ## ✅ YAYINÖNCESI KONTROLLER
 
@@ -30,13 +32,13 @@
 - ✅ coding.webp
 
 **Hero Görseli:**
-- ✅ skillora-world.webp
+- ✅ karyacode-world.webp
 
 **Güncel envanter:** 14 oyun, 14 oyun kapak görseli, 3 kategori görseli ve 1 hero görseli.
 
 ### 2️⃣ GitHub Pages Uyumluluğu
 
-- ✅ Vite base: `/skillora/` yapılandırıldı
+- ✅ Vite base: `/karyacode/` yapılandırıldı
 - ✅ BASE_URL: CoverImage component'inde kullanılıyor
 - ✅ HashRouter: Hash-based routing (#/) etkin
 - ✅ Göreli yollar: Tüm asset yolları GitHub Pages uyumlu
@@ -47,7 +49,7 @@
 ```javascript
 // vite.config.js
 export default defineConfig({
-  base: '/skillora/',  // ✅ GitHub Pages alt dizini
+  base: '/karyacode/',  // ✅ GitHub Pages alt dizini
   plugins: [
     react(),
     {
@@ -130,7 +132,7 @@ export default defineConfig({
 
 ### Dağıtım URL'si
 ```
-🌍 https://gencserhat.github.io/skillora/
+🌍 https://gencserhat.github.io/karyacode/
 ```
 
 ---
@@ -140,7 +142,7 @@ export default defineConfig({
 ```
 Commit Hash: 410398a
 Branch: main
-Message: "Initial release: Skillora v1.0"
+Message: İlk sürümün tarihsel commit mesajı
 
 Dosya Statistikleri:
 - 78 dosya değişikliği
@@ -151,7 +153,7 @@ Staged Dosyalar:
 ✅ .gitignore
 ✅ AGENTS.md
 ✅ README.md (Güncellenmiş)
-✅ vite.config.js (base: '/skillora/')
+✅ vite.config.js (base: '/karyacode/')
 ✅ Tüm oyun dosyaları (o zamanki 8 oyun)
 ✅ Tüm görseller (13 görsel)
 ✅ Tüm React components
@@ -164,7 +166,7 @@ Staged Dosyalar:
 
 ```bash
 Remote Name: origin
-URL: https://github.com/GencSerhat/skillora.git
+URL: https://github.com/GencSerhat/karyacode.git
 Type: HTTPS
 
 ⚠️ STATUS: Push hazır (Kimlik doğrulaması gerekli)
@@ -177,7 +179,7 @@ Type: HTTPS
 ### Tamamlandı ✅
 1. Git repository başlatıldı
 2. AGENTS.md mimari kuralları korundu
-3. Vite base: `/skillora/` yapılandırıldı
+3. Vite base: `/karyacode/` yapılandırıldı
 4. Build başarılı (340ms)
 5. 10/10 test geçti
 6. .gitignore doğru
@@ -198,16 +200,16 @@ Type: HTTPS
 GitHub'a push yapıldıktan sonra:
 
 1. **GitHub Actions Kontrolü**
-   - https://github.com/GencSerhat/skillora/actions
+   - https://github.com/GencSerhat/karyacode/actions
    - Workflow'un başarıyla çalıştığını doğrula
 
 2. **GitHub Pages Ayarları**
    - Repository Settings → Pages
    - Source: GitHub Actions
-   - Domain: https://gencserhat.github.io/skillora/
+   - Domain: https://gencserhat.github.io/karyacode/
 
 3. **Canlı Sitesi Test Etme**
-   - https://gencserhat.github.io/skillora/
+   - https://gencserhat.github.io/karyacode/
    - Tüm oyunları ve kategorileri test et
 
 ---

@@ -1,5 +1,5 @@
 export const brand = {
-  name: 'Skillora',
+  name: 'KaryaCode',
   logoAccentStart: 5,
 };
 

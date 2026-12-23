@@ -1,5 +1,7 @@
 # 🖼️ Kapak Görselleri Entegrasyon Raporu
 
+Bu rapordaki envanter ve sonuçlar tarihsel kayıtlardır; marka ve dağıtım adresleri güncellenmiştir.
+
 **Tarih**: 9 Aralık 2024  
 **Durum**: ✅ TAMAMLANDI VE DOĞRULANMIŞ
 
@@ -7,7 +9,7 @@
 
 ## 📊 Çalışma Özeti
 
-Skillora platformundaki 3 yeni oyunun kapak görselleri başarıyla entegre edilmiştir. Tüm 11 oyun artık WebP formatında görsel ile ilişkilendirilmiştir.
+KaryaCode platformundaki 3 yeni oyunun kapak görselleri başarıyla entegre edilmiştir. Tüm 11 oyun artık WebP formatında görsel ile ilişkilendirilmiştir.
 
 ---
 
@@ -170,7 +172,7 @@ vite build ✓
 
 ✅ **Vite Konfigürasyonu**
 ```javascript
-base: '/skillora/'
+base: '/karyacode/'
 ```
 
 ✅ **Görsel Yolları**
@@ -231,7 +233,7 @@ base: '/skillora/'
    - GitHub Pages'e deploy edilecek
 
 3. **Deployment**
-   - Site: https://gencserhat.github.io/skillora/
+   - Site: https://gencserhat.github.io/karyacode/
    - Tüm görseller live olacak
 
 ---

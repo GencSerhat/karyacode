@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './Brand.module.css';
 
 export default function Brand() {
-  const name = brand.name.toLocaleLowerCase('en-US');
+  const name = brand.name;
   const { t } = useTranslation();
   return (
     <a className={styles.brand} href="#/" aria-label={t('common.homeLink')}>

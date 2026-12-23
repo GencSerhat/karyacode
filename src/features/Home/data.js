@@ -1,1 +1,1 @@
-export const heroImage = 'images/hero/skillora-world.webp';
+export const heroImage = 'images/hero/karyacode-world.webp';
