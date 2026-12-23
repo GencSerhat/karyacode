@@ -11,7 +11,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "i18next": "^26.3.4",
+    "i18next": "^27.2.16",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-i18next": "^16.0.0"

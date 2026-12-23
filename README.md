@@ -18,7 +18,7 @@ Platformda üç kategoride toplam 14 oyun bulunur: 5 Mouse, 4 Klavye ve 5 Kodlam
 
 ### Kurulum
 
-Node.js 20.x için en az 20.19, 22 ve üzeri sürümler için en az 22.12 kullanın.
+Node.js 22.12 veya üzeri kullanın.
 
 ```sh
 npm ci
