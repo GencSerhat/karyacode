@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { resolveConfig } from 'vite';
 import { brand, brandDescription } from '../src/config/brand.js';
 import viteConfig from '../vite.config.js';
 
@@ -17,6 +18,10 @@ test('HTML metadata is generated from the central brand configuration', async ()
   assert.doesNotMatch(html, /%BRAND_(NAME|DESCRIPTION)%/);
 });
 
-test('GitHub Pages base matches the repository path', () => {
-  assert.equal(viteConfig.base, '/karyacode/');
+test('production uses the root path and GitHub Pages overrides it', async () => {
+  assert.equal(viteConfig.base, '/');
+  const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /run: npm run build -- --base=\/karyacode\//);
+  const pagesConfig = await resolveConfig({ base: '/karyacode/' }, 'build');
+  assert.equal(pagesConfig.base, '/karyacode/');
 });

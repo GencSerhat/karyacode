@@ -13,7 +13,7 @@ function escapeHtml(value) {
 }
 
 export default defineConfig({
-  base: '/karyacode/',
+  base: '/',
   plugins: [
     react(),
     {

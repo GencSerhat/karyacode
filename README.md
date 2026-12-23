@@ -2,7 +2,7 @@
 
 Çocukların dijital becerilerini (mouse, klavye, programlama) oyunlarla geliştirmesi için hazırlanmış, React ve Vite tabanlı ücretsiz eğitici oyun platformu.
 
-**🌍 Canlı Sürüm**: https://gencserhat.github.io/karyacode/
+**🌍 Yayın adresleri**: https://karyacode.com/ (Hostinger) ve https://gencserhat.github.io/karyacode/ (GitHub Pages)
 
 ## ✨ Oyunlar
 
@@ -51,7 +51,7 @@ karyacode/
 │   └── workflows/
 │       └── deploy.yml    # GitHub Pages otomatik dağıtımı
 ├── tests/                # Test dosyaları
-├── vite.config.js        # Vite yapılandırması (base: '/karyacode/')
+├── vite.config.js        # Vite yapılandırması (varsayılan base: '/')
 ├── package.json
 └── AGENTS.md             # Mimari kurallar ve tasarım prensipleri
 ```
@@ -87,24 +87,26 @@ Mouse, Klavye ve Kodlama kategorilerindeki oyunlarda Türkçe ve İngilizce oyun
 - **Global Stil**: `src/styles/` – Reset, tipografi, renk değişkenleri
 - **Hover Animasyonları**: Smooth geçişler, interaktif geri bildirim
 
-## 🌐 GitHub Pages Dağıtımı
+## 🌐 Yayınlama
 
-Proje otomatik olarak GitHub Pages üzerinden `https://gencserhat.github.io/karyacode/` adresinde yayınlanır.
+### Hostinger
 
-### Dağıtım Akışı (GitHub Actions)
-1. `main` branch'e push yapıldığında
-2. GitHub Actions (`deploy.yml`):
-   - Node.js 20 kurar ve `npm ci` çalıştırır
-   - Testleri çalıştırır
-   - Projeyi build eder (`dist/`)
-   - `dist/` çıktısını GitHub Pages artifact'i olarak yükler ve dağıtır
+GitHub entegrasyonunda framework **Vite**, branch **main**, Node.js **22.x** (en az 22.12), kök dizin `./` ve paket yöneticisi **npm** kullanılır. Build komutu `npm run build`, çıktı dizini `dist`'tir. Varsayılan base `/` olduğundan çıktı alan adının kökünde (`https://karyacode.com/`) yayınlanır.
 
-### Yapılandırma
-- **Base URL**: `/karyacode/` (vite.config.js)
-- **Routing**: Hash-based (`#/` – sunucu-tarafı yönlendirmesiz)
-- **Static Assets**: Göreli yollar – GitHub Pages uyumlu
-- **Gelecekteki özel alan adı**: Alan adı etkinleştirildiğinde Vite `base` değeri dağıtım köküne göre güncellenmelidir. Henüz CNAME veya DNS yapılandırması yoktur.
-- **Kayıtlı dil tercihi**: Mevcut kullanıcı tercihlerini korumak için yerel depolamadaki eski `skillora-language` anahtarı kullanılmaya devam eder.
+### GitHub Pages
+
+`main` branch'ine push yapıldığında GitHub Actions (`deploy.yml`) bağımlılıkları kurar, testleri çalıştırır ve `npm run build -- --base=/karyacode/` komutuyla oluşturduğu `dist/` çıktısını `https://gencserhat.github.io/karyacode/` adresine dağıtır.
+
+### Yerel doğrulama
+
+```sh
+npm run build
+npm run preview                              # Hostinger: /
+npm run build -- --base=/karyacode/
+npm run preview -- --base=/karyacode/        # GitHub Pages: /karyacode/
+```
+
+Her build `dist/` içeriğini yeniden oluşturur. Gezinme hash tabanlıdır (`#/`); oyun ve görseller Vite `BASE_URL` değerine göre yüklenir. Mevcut dil tercihi için `skillora-language` anahtarı korunur. Tarayıcı depolaması alan adına bağlı olduğundan GitHub Pages'teki mevcut dil tercihleri ve oyun kayıtları yeni alan adına otomatik taşınmaz.
 
 ## 📋 Oyun Dosya Yönetimi
 
@@ -138,8 +140,8 @@ public/games/
 - **Routing**: Hash-based istemci tarafı yönlendirme
 - **Styling**: CSS Modules + Global CSS
 - **Testing**: Node.js built-in test runner
-- **Hosting**: GitHub Pages
-- **CI/CD**: GitHub Actions
+- **Hosting**: Hostinger ve GitHub Pages
+- **CI/CD**: Hostinger GitHub entegrasyonu ve GitHub Actions
 
 ## 🔍 Test & Kalite Kontrol
 
