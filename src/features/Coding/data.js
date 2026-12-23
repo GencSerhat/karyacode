@@ -1,6 +1,7 @@
 export const codingGames = [
   {
     id: 'robot-quest',
+    slugs: { tr: 'robot-quest-academy', en: 'robot-quest-academy' },
     supportsEnglish: true,
     title: 'Robot Quest Academy',
     description: 'Robot komutlarını öğren, görevleri tamamla ve Akademi\'nin tüm seviyelerini geç!',
@@ -11,6 +12,7 @@ export const codingGames = [
   },
   {
     id: 'codeshift',
+    slugs: { tr: 'codeshift', en: 'codeshift' },
     supportsEnglish: true,
     title: 'CodeShift',
     description: 'Algoritma laboratuvarında kod yapı taşlarıyla kutuları kaydır, döngüler ve koşulları keşfet!',
@@ -21,6 +23,7 @@ export const codingGames = [
   },
   {
     id: 'robot-journey',
+    slugs: { tr: 'robot-yolculugu', en: 'robot-journey' },
     supportsEnglish: true,
     title: 'Robot Yolculuğu',
     description: 'Komutları, döngüleri ve koşulları kullanarak robotu hedefe ulaştır. 60 farklı seviyede algoritma becerilerini geliştir.',
@@ -31,6 +34,7 @@ export const codingGames = [
   },
   {
     id: 'kodilab',
+    slugs: { tr: 'kodilab', en: 'kodilab' },
     supportsEnglish: true,
     title: 'KodiLab – Algoritma Macerası',
     description: 'Komut bloklarını birleştir, Kodi’yi yönlendir ve algoritma bulmacalarını çöz.',
@@ -41,6 +45,7 @@ export const codingGames = [
   },
   {
     id: 'tuylu-yolcu',
+    slugs: { tr: 'pofuduk-yildiz-rotasi', en: 'pofuduk-star-trail' },
     supportsEnglish: true,
     title: 'Pofuduk’un Yıldız Rotası',
     description: 'Ok komutlarını sırala, yıldızları topla ve Pofuduk’u hedefe ulaştır.',
@@ -53,6 +58,7 @@ export const codingGames = [
 
 export const codingCategory = {
   id: 'coding',
+  slugs: { tr: 'kodlama-oyunlari', en: 'coding-games' },
   path: '#/coding',
   title: 'Kodlama Oyunları',
   description: 'Algoritma, problem çözme ve mantıksal düşünme.',

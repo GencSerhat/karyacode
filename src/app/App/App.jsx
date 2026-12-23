@@ -10,58 +10,49 @@ import GamePlayer from '../../features/GamePlayer/GamePlayer.jsx';
 import About from '../../features/About/About.jsx';
 import CategoryPage from '../../components/CategoryPage/CategoryPage.jsx';
 import { categories } from '../categories.js';
-import { getRoute } from '../routes.js';
-import { brand } from '../../config/brand.js';
+import { getPagePath, getPathLanguage } from '../routes.js';
+import { getMetadata } from '../metadata.js';
 import styles from './App.module.css';
 
-const pages = {
-  '/': Home,
-  '/mouse': Mouse,
-  '/keyboard': Keyboard,
-  '/coding': Coding,
-  '/game': GamePlayer,
-  '/about': About,
-};
+const categoryPages = { mouse: Mouse, keyboard: Keyboard, coding: Coding };
 
-export default function App() {
-  const [route, setRoute] = useState(() => getRoute(window.location.hash));
+export default function App({ page, initialYear }) {
+  const [year, setYear] = useState(initialYear);
   const { t, i18n } = useTranslation();
 
   useEffect(() => {
-    function updateRoute() {
-      setRoute(getRoute(window.location.hash));
-      window.scrollTo(0, 0);
-    }
-
-    window.addEventListener('hashchange', updateRoute);
-    return () => window.removeEventListener('hashchange', updateRoute);
+    setYear(new Date().getFullYear());
   }, []);
 
-  const Page = route === null ? null : pages[route] || (route.startsWith('/game/') ? GamePlayer : null);
-  const category = categories.find((item) => item.path === `#${route}`);
+  useEffect(() => {
+    if (page.type !== 'notFound') return;
+    const language = getPathLanguage(window.location.pathname, import.meta.env.BASE_URL);
+    if (language && language !== i18n.resolvedLanguage) i18n.changeLanguage(language);
+  }, [page.type, i18n]);
+
+  const category = categories.find((item) => item.id === page.categoryId);
+  const Page = page.type === 'home' ? Home : page.type === 'about' ? About : page.type === 'category' ? categoryPages[page.categoryId] : null;
 
   useEffect(() => {
-    const gameId = route?.startsWith('/game/') ? route.split('/')[3] : null;
-    const title = gameId ? t(`games.${gameId}.title`) : category ? t(`categories.${category.id}.title`) : route === '/about' ? t('navigation.about') : route === null ? t('common.notFound') : '';
+    const { title, description } = getMetadata(page, t);
     document.documentElement.lang = i18n.resolvedLanguage;
-    document.title = title ? `${title} | ${brand.name}` : brand.name;
-    const description = t('meta.description');
+    document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
-  }, [route, category, t, i18n.resolvedLanguage]);
+  }, [page, t, i18n.resolvedLanguage]);
 
-  if (route === '/game' || route?.startsWith('/game/')) {
-    return <GamePlayer key={route} />;
+  if (page.type === 'game') {
+    return <GamePlayer categoryId={page.categoryId} gameId={page.gameId} />;
   }
 
   return (
     <div className={styles.app}>
-      <Header route={route} />
+      <Header page={page} />
       <main className={styles.main}>
-        {Page ? <Page /> : category ? <CategoryPage category={category} /> : <div className={styles.notFound}><h1>{t('common.notFound')}</h1><p>{t('common.notFoundBody')} <a href="#/">{t('common.backHome')}</a>.</p></div>}
+        {Page ? <Page /> : category ? <CategoryPage category={category} /> : <div className={styles.notFound}><h1>{t('common.notFound')}</h1><p>{t('common.notFoundBody')} <a href={getPagePath({ type: 'home' }, i18n.resolvedLanguage, import.meta.env.BASE_URL)}>{t('common.backHome')}</a>.</p></div>}
       </main>
-      <Footer />
+      <Footer year={year} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 export const keyboardGames = [
   {
     id: 'klavye-sehri',
+    slugs: { tr: 'klavye-sehri', en: 'keyboard-city' },
     supportsEnglish: true,
     title: 'Klavye Şehri',
     description: 'Harfleri ve kelimeleri yaz, puan kazan ve hayalindeki şehri inşa et!',
@@ -10,6 +11,7 @@ export const keyboardGames = [
   },
   {
     id: 'kozmik-kurye',
+    slugs: { tr: 'kozmik-kurye', en: 'cosmic-courier' },
     supportsEnglish: true,
     title: 'Kozmik Kurye',
     description: 'Klavyenle uzay gemini yönet, gezegenleri keşfet ve galaksiler arası teslimatları tamamla!',
@@ -19,6 +21,7 @@ export const keyboardGames = [
   },
   {
     id: 'lezzet-ekspresi',
+    slugs: { tr: 'lezzet-ekspresi', en: 'flavor-express' },
     supportsEnglish: true,
     title: 'Lezzet Ekspresi',
     description: 'Klavyeni kullanarak nefis yemekler hazırla, siparişleri tamamla ve restoranını geliştir!',
@@ -28,6 +31,7 @@ export const keyboardGames = [
   },
   {
     id: 'balloon-pop',
+    slugs: { tr: 'balon-patlat', en: 'balloon-pop' },
     supportsEnglish: true,
     title: 'Balon Patlat',
     description: 'Doğru tuşlara basarak renkli balonları patlat, harflerden kelimelere uzanan eğlenceli görevleri tamamla.',
@@ -39,6 +43,7 @@ export const keyboardGames = [
 
 export const keyboardCategory = {
   id: 'keyboard',
+  slugs: { tr: 'klavye-oyunlari', en: 'keyboard-games' },
   path: '#/keyboard',
   title: 'Klavye Oyunları',
   description: 'Klavye hâkimiyeti, hızlı ve doğru yazma.',

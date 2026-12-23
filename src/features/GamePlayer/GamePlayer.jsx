@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { categories } from '../../app/categories.js';
+import { getPagePath } from '../../app/routes.js';
+import { saveLanguage } from '../../i18n/index.js';
 import styles from './GamePlayer.module.css';
 
-export default function GamePlayer() {
+export default function GamePlayer({ categoryId, gameId }) {
   const { t, i18n } = useTranslation();
   const layoutRef = useRef(null);
   const frameRef = useRef(null);
   const [fullscreenError, setFullscreenError] = useState('');
-  const [, , categoryId, gameId] = window.location.hash.slice(1).split('/');
   const category = categories.find((item) => item.id === categoryId);
   const game = category?.games.find((item) => item.id === gameId);
 
@@ -19,6 +20,7 @@ export default function GamePlayer() {
 
   useEffect(() => {
     if (categoryId !== 'keyboard') return undefined;
+    if (frameRef.current?.contentDocument?.readyState === 'complete') focusGame();
     function restoreFocus() {
       frameRef.current?.focus();
       frameRef.current?.contentWindow?.focus();
@@ -43,15 +45,16 @@ export default function GamePlayer() {
   }
 
   if (!game) {
-    return <main className={styles.empty}><h1>{t('player.empty')}</h1><a href="#/mouse">{t('player.back')}</a></main>;
+    return <main className={styles.empty}><h1>{t('player.empty')}</h1><a href={getPagePath({ type: 'home' }, i18n.resolvedLanguage, import.meta.env.BASE_URL)}>{t('player.back')}</a></main>;
   }
 
   return (
     <main className={styles.layout} ref={layoutRef}>
       <div className={styles.toolbar}>
-        <a className={styles.back} href={category.path} aria-label={t('player.back')}>← <span>{t('player.back')}</span></a>
+        <a className={styles.back} href={getPagePath({ type: 'category', categoryId }, i18n.resolvedLanguage, import.meta.env.BASE_URL)} aria-label={t('player.back')}>← <span>{t('player.back')}</span></a>
         <h1 title={t(`games.${game.id}.title`)}>{t(`games.${game.id}.title`)}</h1>
         <div className={styles.actions}>
+          <a className={styles.language} lang={i18n.resolvedLanguage === 'tr' ? 'en' : 'tr'} href={getPagePath({ type: 'game', categoryId, gameId }, i18n.resolvedLanguage === 'tr' ? 'en' : 'tr', import.meta.env.BASE_URL)} onClick={() => saveLanguage(i18n.resolvedLanguage === 'tr' ? 'en' : 'tr')} aria-label={t('navigation.language')}>{i18n.resolvedLanguage === 'tr' ? 'EN' : 'TR'}</a>
           <button type="button" onClick={restart} aria-label={t('player.restartLabel')} title={t('player.restartLabel')}>↻ <span>{t('player.restart')}</span></button>
           <button type="button" onClick={toggleFullscreen} aria-label={t('player.fullscreen')} title={t('player.fullscreen')}>⛶ <span>{t('player.fullscreen')}</span></button>
         </div>

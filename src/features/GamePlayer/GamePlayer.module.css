@@ -1,9 +1,9 @@
 .layout { display: flex; flex-direction: column; height: 100dvh; min-height: 0; background: var(--color-bg); }
 .toolbar { min-height: 54px; display: grid; grid-template-columns: 1fr minmax(0, 1fr) 1fr; align-items: center; gap: 12px; padding: 5px 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .toolbar h1 { overflow: hidden; margin: 0; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
-.back, .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--color-surface-raised); color: var(--color-text); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.back, .actions button, .language { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--color-surface-raised); color: var(--color-text); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .back { justify-self: start; }
-.back:hover, .actions button:hover { background: var(--color-surface-hover); }
+.back:hover, .actions button:hover, .language:hover { background: var(--color-surface-hover); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
 .error { margin: 0; padding: 6px 16px; color: var(--color-orange); font-size: 13px; }
@@ -11,6 +11,7 @@
 @media (max-width: 650px) {
   .toolbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 5px 8px; }
   .back, .actions button { padding: 0 10px; font-size: 18px; }
+  .language { padding: 0 8px; }
   .back span, .actions button span { display: none; }
   .toolbar h1 { font-size: 13px; }
   .actions { gap: 4px; }

@@ -76,7 +76,7 @@ karyacode/
 
 ## 🌍 Dil desteği
 
-Site ve 14 oyun Türkçe ve İngilizceyi destekler. İlk dil tarayıcı dilinden belirlenir; header üzerinden değiştirilen tercih yerel depolamada saklanır. Site çevirileri `src/i18n/tr.json` ve `src/i18n/en.json` dosyalarındadır. Oynatıcı seçili dili oyun URL'sine `lang=tr` veya `lang=en` olarak ekler. Oyunlar ortak `public/games/i18n.js` aracılığıyla bu parametreyi okur; bağımsız açıldıklarında parametre yoksa Türkçe kullanırlar.
+Site ve 14 oyun Türkçe ve İngilizceyi destekler. URL'deki dil önceliklidir; kök adres Türkçe ana sayfayı ve dil seçimini gösterir. Dil değiştirilince aynı sayfanın diğer dildeki adresi açılır ve tercih yerel depolamada saklanır. Eski hash bağlantılarında kayıtlı tercih, yoksa tarayıcı dili kullanılır. Site çevirileri `src/i18n/tr.json` ve `src/i18n/en.json` dosyalarındadır. Oynatıcı seçili dili oyun URL'sine `lang=tr` veya `lang=en` olarak ekler. Oyunlar ortak `public/games/i18n.js` aracılığıyla bu parametreyi okur; bağımsız açıldıklarında parametre yoksa Türkçe kullanırlar.
 
 Mouse, Klavye ve Kodlama kategorilerindeki oyunlarda Türkçe ve İngilizce oyun içi metinler bulunur. Yeni bir oyunun İngilizce çevirisi tamamlandığında ilgili kategori verisinde `supportsEnglish` işaretlenir; aksi takdirde İngilizce arayüzde oynatıcı bir uyarı gösterir. İngilizce oyun kapakları eklenene kadar mevcut kapaklar kullanılır.
 
@@ -106,7 +106,9 @@ npm run build -- --base=/karyacode/
 npm run preview -- --base=/karyacode/        # GitHub Pages: /karyacode/
 ```
 
-Her build `dist/` içeriğini yeniden oluşturur. Gezinme hash tabanlıdır (`#/`); oyun ve görseller Vite `BASE_URL` değerine göre yüklenir. Mevcut dil tercihi için `skillora-language` anahtarı korunur. Tarayıcı depolaması alan adına bağlı olduğundan GitHub Pages'teki mevcut dil tercihleri ve oyun kayıtları yeni alan adına otomatik taşınmaz.
+Her build `dist/` içeriğini yeniden oluşturur; merkezi kategori ve oyun verilerindeki dil slug'larından 38 yerelleştirilmiş sayfa, kök sayfa ve `404.html` üretilir. Örneğin `/tr/oyunlar/derin-isik/` ve `/en/games/deep-glow/` aynı oyuna açılır. Yeni oyunlarda her iki dilin `slugs` alanı da tanımlanmalıdır. Eski `#/` bağlantıları JavaScript ile yeni adreslerine yönlendirilir. Oyun ve görseller Vite `BASE_URL` değerine göre yüklenir.
+
+Statik sunucu dizinlerde `index.html` sunmalı, bilinmeyen adreslere SPA fallback yerine HTTP 404 döndürmelidir; canlı Hostinger ve GitHub Pages davranışları dağıtımdan sonra doğrulanmalıdır. Ortak statik 404 HTML'i Türkçedir; JavaScript çalıştığında `/en/` altındaki hatalar İngilizce gösterilir. Vite preview SPA fallback uygulayabildiğinden gerçek 404 testi için statik HTTP sunucusu kullanın. Mevcut dil tercihi için `skillora-language` anahtarı korunur. Tarayıcı depolaması alan adına bağlı olduğundan GitHub Pages'teki mevcut dil tercihleri ve oyun kayıtları yeni alan adına otomatik taşınmaz.
 
 ## 📋 Oyun Dosya Yönetimi
 

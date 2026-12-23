@@ -1,6 +1,7 @@
 export const mouseGames = [
   {
     id: 'robo-planet',
+    slugs: { tr: 'robo-planet', en: 'robo-planet' },
     supportsEnglish: true,
     title: 'Robo Planet',
     description: 'Enerji kristallerini topla, robotuna yardım et ve gezegeni kurtar!',
@@ -12,6 +13,7 @@ export const mouseGames = [
   },
   {
     id: 'lumina-2',
+    slugs: { tr: 'lumina-kayip-isik-kralligi', en: 'lumina-lost-kingdom-of-light' },
     supportsEnglish: true,
     title: 'Lumina – Kayıp Işık Krallığı',
     description: 'Büyülü dünyaları keşfet, ateş böceklerini takip et ve kayıp ışık krallığını kurtar!',
@@ -23,6 +25,7 @@ export const mouseGames = [
   },
   {
     id: 'chroma-studio',
+    slugs: { tr: 'chroma-studio', en: 'chroma-studio' },
     supportsEnglish: true,
     title: 'Chroma Studio',
     description: 'Renkli kumlarla kendi sanat eserini oluştur ve hayal gücünü özgür bırak!',
@@ -34,6 +37,7 @@ export const mouseGames = [
   },
   {
     id: 'cheese-hunt',
+    slugs: { tr: 'peynir-avi', en: 'cheese-hunt' },
     supportsEnglish: true,
     title: 'Peynir Avı',
     description: 'Peynirleri topla, sürükle ve sürpriz kutuları aç! Mouse kullanma becerilerini geliştir.',
@@ -44,6 +48,7 @@ export const mouseGames = [
   },
   {
     id: 'deep-glow',
+    slugs: { tr: 'derin-isik', en: 'deep-glow' },
     supportsEnglish: true,
     title: 'Derin Işık',
     description: 'Okyanusun karanlık derinliklerinde parlayan denizanasını yönlendir, planktonları topla, tehlikelerden kaç ve şok dalgalarıyla kendini koru.',
@@ -56,6 +61,7 @@ export const mouseGames = [
 
 export const mouseCategory = {
   id: 'mouse',
+  slugs: { tr: 'fare-oyunlari', en: 'mouse-games' },
   path: '#/mouse',
   title: 'Mouse Oyunları',
   description: 'Tıklama, sürükleme ve el-göz koordinasyonu.',
