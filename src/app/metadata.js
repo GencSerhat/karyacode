@@ -1,4 +1,14 @@
 import { brand } from '../config/brand.js';
+import { getPagePath, languages } from './routes.js';
+
+export function getSeoMetadata(page) {
+  if (page.type === 'notFound') return { canonical: null, alternates: [], noindex: true };
+
+  const url = (language) => new URL(getPagePath(page, language), brand.origin).href;
+  const alternates = languages.map((language) => ({ language, href: url(language) }));
+  if (page.type === 'home') alternates.push({ language: 'x-default', href: url('tr') });
+  return { canonical: url(page.language), alternates, noindex: false };
+}
 
 export function getMetadata(page, t) {
   let title = '';
@@ -15,5 +25,5 @@ export function getMetadata(page, t) {
   } else if (page.type === 'notFound') {
     title = t('common.notFound');
   }
-  return { title: title ? `${title} | ${brand.name}` : brand.name, description };
+  return { title: title ? `${title} | ${brand.name}` : brand.name, description, ...getSeoMetadata(page) };
 }

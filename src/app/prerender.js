@@ -40,12 +40,19 @@ export function prerender() {
 
         async function writePage(page, file) {
           const rendered = renderPage(page, year);
+          const seoTags = rendered.noindex
+            ? ['<meta name="robots" content="noindex" />']
+            : [
+              `<link rel="canonical" href="${escapeHtml(rendered.canonical)}" />`,
+              ...rendered.alternates.map(({ language, href }) => `<link rel="alternate" hreflang="${escapeHtml(language)}" href="${escapeHtml(href)}" />`),
+            ];
           const html = template
             .replace('<html lang="tr">', `<html lang="${page.language}">`)
             .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(rendered.title)}</title>`)
             .replace(/(<meta name="description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(rendered.description)}${end}`)
             .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(rendered.title)}${end}`)
             .replace(/(<meta property="og:description" content=")[^"]*(")/, (_, start, end) => `${start}${escapeHtml(rendered.description)}${end}`)
+            .replace('  </head>', () => `${seoTags.map((tag) => `    ${tag}\n`).join('')}  </head>`)
             .replace('<div id="root"></div>', () => `<div id="root" data-year="${year}">${rendered.body}</div>`);
           await mkdir(join(output, file, '..'), { recursive: true });
           await writeFile(join(output, file), html);

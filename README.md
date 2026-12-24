@@ -108,6 +108,8 @@ npm run preview -- --base=/karyacode/        # GitHub Pages: /karyacode/
 
 Her build `dist/` içeriğini yeniden oluşturur; merkezi kategori ve oyun verilerindeki dil slug'larından 38 yerelleştirilmiş sayfa, kök sayfa ve `404.html` üretilir. Örneğin `/tr/oyunlar/derin-isik/` ve `/en/games/deep-glow/` aynı oyuna açılır. Yeni oyunlarda her iki dilin `slugs` alanı da tanımlanmalıdır. Eski `#/` bağlantıları JavaScript ile yeni adreslerine yönlendirilir. Oyun ve görseller Vite `BASE_URL` değerine göre yüklenir.
 
+Statik sayfaların canonical ve karşılıklı `tr`/`en` hreflang bağlantıları her iki yayında da ana üretim adresini (`https://karyacode.com`) kullanır. Kök sayfanın canonical adresi ve ana sayfa grubunun `x-default` hedefi `/tr/` adresidir. `404.html` canonical veya hreflang içermez ve `noindex` olarak işaretlenir.
+
 Statik sunucu dizinlerde `index.html` sunmalı, bilinmeyen adreslere SPA fallback yerine HTTP 404 döndürmelidir; canlı Hostinger ve GitHub Pages davranışları dağıtımdan sonra doğrulanmalıdır. Ortak statik 404 HTML'i Türkçedir; JavaScript çalıştığında `/en/` altındaki hatalar İngilizce gösterilir. Vite preview SPA fallback uygulayabildiğinden gerçek 404 testi için statik HTTP sunucusu kullanın. Mevcut dil tercihi için `skillora-language` anahtarı korunur. Tarayıcı depolaması alan adına bağlı olduğundan GitHub Pages'teki mevcut dil tercihleri ve oyun kayıtları yeni alan adına otomatik taşınmaz.
 
 ## 📋 Oyun Dosya Yönetimi
