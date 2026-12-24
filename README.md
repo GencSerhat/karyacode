@@ -110,6 +110,8 @@ Her build `dist/` içeriğini yeniden oluşturur; merkezi kategori ve oyun veril
 
 Statik sayfaların canonical ve karşılıklı `tr`/`en` hreflang bağlantıları her iki yayında da ana üretim adresini (`https://karyacode.com`) kullanır. Kök sayfanın canonical adresi ve ana sayfa grubunun `x-default` hedefi `/tr/` adresidir. `404.html` canonical veya hreflang içermez ve `noindex` olarak işaretlenir.
 
+Build, aynı merkezi rotalardan tüm canonical sayfaları ve dil alternatiflerini içeren `sitemap.xml` üretir. Hostinger kök build'i ayrıca sitemap adresini duyuran `robots.txt` üretir. GitHub Pages build'indeki sitemap de ana domaine işaret eder; proje alt dizinindeki bir robots dosyası `github.io` domaininin kökündeki robots dosyasının yerini alamayacağından orada robots üretilmez.
+
 Statik sunucu dizinlerde `index.html` sunmalı, bilinmeyen adreslere SPA fallback yerine HTTP 404 döndürmelidir; canlı Hostinger ve GitHub Pages davranışları dağıtımdan sonra doğrulanmalıdır. Ortak statik 404 HTML'i Türkçedir; JavaScript çalıştığında `/en/` altındaki hatalar İngilizce gösterilir. Vite preview SPA fallback uygulayabildiğinden gerçek 404 testi için statik HTTP sunucusu kullanın. Mevcut dil tercihi için `skillora-language` anahtarı korunur. Tarayıcı depolaması alan adına bağlı olduğundan GitHub Pages'teki mevcut dil tercihleri ve oyun kayıtları yeni alan adına otomatik taşınmaz.
 
 ## 📋 Oyun Dosya Yönetimi

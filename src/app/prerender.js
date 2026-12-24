@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import { getPagePath, getPages, languages } from './routes.js';
+import { brand } from '../config/brand.js';
+import { createSitemap } from './sitemap.js';
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -66,6 +68,10 @@ export function prerender() {
         }
         await writePage({ type: 'notFound', language: 'tr' }, '404.html');
         await writePage({ type: 'home', language: 'tr' }, 'index.html');
+        await writeFile(join(output, 'sitemap.xml'), createSitemap(pages), 'utf8');
+        if (config.base === '/') {
+          await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${brand.origin}/sitemap.xml\n`, 'utf8');
+        }
         console.log(`Prerendered ${pages.length} localized pages, root and 404.`);
       } finally {
         await rm(directory, { recursive: true, force: true });
